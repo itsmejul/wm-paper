@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "n_candidates": 1000,
+      "n_evaluation": 1000,
+      "acc_at_1": 0.839,
+      "acc_at_5": 0.896,
+      "mean_correct_q": 0.3527098081354052,
+      "mean_margin": 0.13743890081346036,
+      "n_invalid": 0
+    },
+    {
+      "n_candidates": 5000,
+      "n_evaluation": 1000,
+      "acc_at_1": 0.793,
+      "acc_at_5": 0.856,
+      "mean_correct_q": 0.3527098081354052,
+      "mean_margin": 0.11022548351436853,
+      "n_invalid": 0
+    },
+    {
+      "n_candidates": 10000,
+      "n_evaluation": 1000,
+      "acc_at_1": 0.777,
+      "acc_at_5": 0.835,
+      "mean_correct_q": 0.3527098081354052,
+      "mean_margin": 0.0974079070314765,
+      "n_invalid": 0
+    },
+    {
+      "n_candidates": 50000,
+      "n_evaluation": 1000,
+      "acc_at_1": 0.732,
+      "acc_at_5": 0.79,
+      "mean_correct_q": 0.3527098081354052,
+      "mean_margin": 0.07230006431043148,
+      "n_invalid": 0
+    }
+  ],
+  "elapsed_seconds": 128.99218134499824
+}
