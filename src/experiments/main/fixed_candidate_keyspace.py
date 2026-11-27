@@ -72,7 +72,10 @@ def adapter_manifest(path):
     if not config.is_file() or weights is None:
         raise FileNotFoundError(f'Missing adapter config or weights: {path}')
     cfg = read(config)
-    if cfg.get('base_model_name_or_path') != 'meta-llama/Llama-3.1-8B-Instruct':
+    if cfg.get('base_model_name_or_path') not in {
+            'meta-llama/Llama-3.1-8B-Instruct',
+            'unsloth/Llama-3.1-8B-Instruct',
+    }:
         raise ValueError(f'Unexpected base model in {config}')
     return dict(path=str(path.resolve()), config=cfg, weights_sha256=file_digest(weights))
 

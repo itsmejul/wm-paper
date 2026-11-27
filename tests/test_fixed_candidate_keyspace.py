@@ -39,6 +39,20 @@ class FixedCandidateTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 experiment.adapter_manifest(path)
 
+    def test_supported_llama_adapter_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)
+            (path / 'adapter_model.safetensors').write_bytes(b'test-weights')
+            for name in ('meta-llama/Llama-3.1-8B-Instruct', 'unsloth/Llama-3.1-8B-Instruct'):
+                (path / 'adapter_config.json').write_text(json.dumps({'base_model_name_or_path': name}))
+                result = experiment.adapter_manifest(path)
+                self.assertEqual(result['config']['base_model_name_or_path'], name)
+                self.assertEqual(len(result['weights_sha256']), 64)
+            for name in ('unsloth/Llama-3.1-8B', 'unsloth/Llama-3.1-70B-Instruct'):
+                (path / 'adapter_config.json').write_text(json.dumps({'base_model_name_or_path': name}))
+                with self.assertRaises(ValueError):
+                    experiment.adapter_manifest(path)
+
     def test_orchestration_resume_and_manifest_guard(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
