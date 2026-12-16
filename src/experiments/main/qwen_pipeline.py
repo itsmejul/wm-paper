@@ -63,13 +63,15 @@ def run_lock(path):
         yield
 
 
-def format_chat(tokenizer, prompt, answer=None):
+def format_chat(tokenizer, prompt, answer=None, *, chat_template_kwargs=None):
     messages = [{"role": "user", "content": prompt}]
     if answer is not None:
         messages.append({"role": "assistant", "content": answer})
+    if chat_template_kwargs is None:
+        chat_template_kwargs = {"enable_thinking": False}
     return tokenizer.apply_chat_template(messages, tokenize=False,
                                          add_generation_prompt=answer is None,
-                                         enable_thinking=False)
+                                         **chat_template_kwargs)
 
 
 def instruction(sample_type, text):

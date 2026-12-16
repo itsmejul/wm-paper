@@ -338,16 +338,11 @@ def build_prefix(texts, watermark_config):
     """First PREFIX_LEN tokens of each text as a string, using
     the watermark model's tokenizer."""
     from transformers import AutoTokenizer
+    from src.util.causal_lm_data import prefix_prompts
 
     tokenizer = AutoTokenizer.from_pretrained(watermark_config["watermark_model"])
     tokenizer.pad_token = tokenizer.eos_token
-    return [
-        tokenizer.decode(
-            tokenizer.encode(text, max_length=PREFIX_LEN, truncation=True),
-            skip_special_tokens=True,
-        )
-        for text in texts
-    ]
+    return prefix_prompts(tokenizer, texts, PREFIX_LEN)
 
 
 def generate_api_tasks(suffix, titles, abstracts, batch_ids, tasks, output_dir):

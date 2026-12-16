@@ -1,5 +1,14 @@
 """Causal-LM tokenization/collation helpers that retain EOS supervision."""
 
+def prefix_prompts(tokenizer, texts, length):
+    """Decode the first model tokens using the same special-token policy as recitation."""
+    return [
+        tokenizer.decode(tokenizer.encode(text, max_length=length, truncation=True),
+                         skip_special_tokens=True)
+        for text in texts
+    ]
+
+
 def tokenize_with_terminal_eos(tokenizer, texts, max_length, add_special_tokens=False):
     """Tokenize a batch and guarantee that every sequence ends in EOS.
 

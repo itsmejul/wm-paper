@@ -7,7 +7,9 @@ from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 
-from src.util.filereader import REPO_ROOT, load_jsonl_dataset, write_path_file_atomic
+from src.util.filereader import (
+    HELDOUT_END, HELDOUT_START, REPO_ROOT, load_jsonl_dataset, write_path_file_atomic,
+)
 from src.util.scalability_inputs import digest, read, select_indices
 
 
@@ -18,7 +20,7 @@ CHECKPOINT_EVERY = 10
 OUTPUT_ROOT = Path("data/t_ws/kgw")
 
 
-def load_inputs(profile):
+def load_inputs(profile, held_out=False):
     config_path = Path(f"data/t_ws/config_{profile}.json")
     config = read(REPO_ROOT / config_path)
     if not config["do_sample_watermark"] or config["num_return_sequences"] != 1:
@@ -26,7 +28,10 @@ def load_inputs(profile):
     keys = read(REPO_ROOT / config["keys_file"])["k_ps"]
     if len(keys) != config["n_samples"] or len(set(keys)) != len(keys):
         raise ValueError("Expected one unique document key per row in the canonical corpus")
-    indices, _ = select_indices(len(keys), N_SAMPLES)
+    if held_out:
+        indices = list(range(HELDOUT_START, HELDOUT_END))
+    else:
+        indices, _ = select_indices(len(keys), N_SAMPLES)
     source = load_jsonl_dataset(n_samples=indices[-1] + 1)
     if len(source) <= indices[-1]:
         raise ValueError("Dataset is shorter than the canonical SourceTag subset")
@@ -69,6 +74,15 @@ def load_inputs(profile):
         "source_texts_sha256": digest(texts),
         "documents": documents,
     }
+    if held_out:
+        parent = REPO_ROOT / OUTPUT_ROOT / profile / str(N_SAMPLES)
+        training_manifest = read(parent / "manifest.json")
+        if (len(read(parent / "combined_t_ws.json")) != N_SAMPLES
+                or training_manifest["model"] != manifest["model"]
+                or training_manifest["gamma"] != GAMMA or training_manifest["delta"] != DELTA):
+            raise ValueError(f"Expected a complete, matching KGW training corpus at {parent}")
+        manifest.update(subset_seed=None, model_revision=training_manifest["model_revision"],
+                        vocab_size=training_manifest["vocab_size"])
     return config, texts, manifest
 
 
@@ -98,16 +112,17 @@ def generate_corpus(output, config, texts, manifest):
     model_name = manifest["model"]
     if manifest_path.is_file():
         saved = read(manifest_path)
-        manifest["model_revision"] = saved["model_revision"]
-        manifest["vocab_size"] = saved["vocab_size"]
+        manifest.setdefault("model_revision", saved["model_revision"])
+        manifest.setdefault("vocab_size", saved["vocab_size"])
         if saved != manifest:
             raise ValueError(f"Refusing to resume with different settings: {manifest_path}")
     else:
         if checkpoint_path.exists() or corpus_path.exists():
             raise ValueError(f"Missing manifest for existing output: {root}")
-        model_config = AutoConfig.from_pretrained(model_name)
-        manifest["model_revision"] = model_config._commit_hash
-        manifest["vocab_size"] = model_config.get_text_config().vocab_size
+        if "model_revision" not in manifest:
+            model_config = AutoConfig.from_pretrained(model_name)
+            manifest["model_revision"] = model_config._commit_hash
+            manifest["vocab_size"] = model_config.get_text_config().vocab_size
         write_path_file_atomic(output.parts, "manifest.json", manifest)
 
     records = read(checkpoint_path) if checkpoint_path.is_file() else []
@@ -151,10 +166,11 @@ def generate_corpus(output, config, texts, manifest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=("qwen", "llama"), required=True)
+    parser.add_argument("--held-out", action="store_true", help="Watermark the 200 held-out validation abstracts")
     parser.add_argument("--dry-run", action="store_true", help="Validate and print the run settings")
     args = parser.parse_args()
-    output = OUTPUT_ROOT / args.profile / str(N_SAMPLES)
-    config, texts, manifest = load_inputs(args.profile)
+    output = OUTPUT_ROOT / args.profile / ("heldout" if args.held_out else str(N_SAMPLES))
+    config, texts, manifest = load_inputs(args.profile, held_out=args.held_out)
     print(f"{manifest['model']}: {len(texts)} abstracts, KGW gamma={GAMMA:g}, delta={DELTA:g} → {output}")
     if args.dry_run:
         print(json.dumps({key: value for key, value in manifest.items() if key != "documents"}, indent=2))
