@@ -1,0 +1,18 @@
+{
+  "gamma": 0.5,
+  "delta": 2,
+  "n_texts": 100,
+  "n_candidates": 100,
+  "n_unscorable": 0,
+  "n_reached_token_limit": 0,
+  "acc_at_1": 0.38166666666666665,
+  "acc_at_5": 0.6251666666666666,
+  "top_score_tie_rate": 0.15,
+  "mean_correct_z": 2.1438130249640097,
+  "mean_best_wrong_z": 2.5033079445096216,
+  "mean_margin": 0.5977007409630474,
+  "mean_semantic_similarity": 0.9706074953079223,
+  "mean_normalized_length": 0.8482465038084208,
+  "generation_seconds": 574.6695506179931,
+  "verification_seconds": 51.31846868899811
+}

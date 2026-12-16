@@ -1,0 +1,602 @@
+[
+  {
+    "document_key": 23059,
+    "text": "This document comprises the foundational material of my upcoming habilitation thesis, offering a comprehensive and self-contained exposition of original findings alongside rigorous proofs. These results are motivated by the analysis of data situated on Riemannian manifolds, with the goal of developing general, meaningful, and practical tools for modeling and learning from such data. Furthermore, they aim to examine various algorithms essential for these tasks, including sampling, optimization, and stochastic approximation. The mathematical landscape of Riemannian environments differs significantly from its Euclidean analogue, and this distinction constitutes the central problems addressed herein. Chapter one introduces bespoke geometric constructions for the thesis, followed by four additional chapters that tackle unresolved challenges identified in recent literature. For clarification, a one-page guide outlining how to navigate this thesis appears immediately after the table of contents.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.02116646200011
+  },
+  {
+    "document_key": 4098,
+    "text": "The spectral slope of MHD turbulence fluctuates according to the underlying spectral theory: Kraichnan-Iroshnikov-Dobrowolny (KID) theory predicts a slope of $-3/2$, while Marsch-Matthaeus-Zhou and Goldreich-Sridhar theories—often termed Kolmogorov-like (K-41 like) MHD theory—propose $-5/3$. Other models, such as those by Biskamp, combine scales from these distinct values. A rigorous mathematical proof for any of these theories holds significant scientific value. Building upon the 2012 study by A. Biryuk and W. Craig [Physica D 241(2012) 426-438], we mathematically rigorously derive inertial range bounds for K-41 like behavior in MHD turbulent flows; specifically, we define a range of wavenumbers where the MHD turbulence spectral slope adheres to $-5/3$, with explicit formulations provided for both the upper and lower limits of this interval. Furthermore, we demonstrate that Leray weak solutions for the standard MHD model exhibit bounds within Fourier space, maintain bounded spectral energy, and display a time-averaged decrease in spectral energy.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.225550647999626
+  },
+  {
+    "document_key": 28193,
+    "text": "Operators possessing zero-dimensional spectral measures arise inherently within the framework of ergodic Schrödinger operators. To rigorously analyze and differentiate between these measures with arbitrary precision, we introduce the idea of a complete collection of Hausdorff measure functions. We establish that the dimensions of spectral measures associated with half-line operators exhibiting a positive upper Lyapunov exponent are capped at logarithmic levels for all boundary phases. Furthermore, we demonstrate the sharpness of this bound by providing an explicit example of an operator whose spectral measure achieves this specific dimension. Additionally, we broaden and refine foundational results regarding rank one perturbations and quantum dynamics to apply them within the context of generalized Hausdorff dimensions.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.218079821999709
+  },
+  {
+    "document_key": 36284,
+    "text": "This study investigates fluctuations and dissipation within a string situated in a deformed anti-de Sitter (AdS) space at both finite temperature and density. The deformed AdS environment corresponds to a charged black hole solution derived from the Einstein-Maxwell-Dilaton action. We explicitly consider the backreaction on the horizon function resulting from an exponential deformation of the space. Using this framework, we determine the admittance to analyze how temperature and chemical potential influence it. Additionally, we compute two-point correlation functions and mean square displacements for both bosonic and fermionic scenarios, deriving short and long-time approximations. In the long-time limit, we identify a sub-diffusive regime scaling as $\\log t$. Finally, by synthesizing findings from the admittance and correlation analyses, we verify the fluctuation-dissipation theorem across bosonic and fermionic systems.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.55249345500124
+  },
+  {
+    "document_key": 29732,
+    "text": "This paper presents the concept of weak sharp minima (WSM) regarding convex interval-valued functions (IVFs). We establish both primal and dual characterizations to identify the set of WSM for such functions. The primal characterization relies on $gH$-directional derivatives, whereas the dual characterization introduces the support function for subsets of $I(\\mathbb{R})^{n}$ and defines $gH$-subdifferentiability for convex IVFs. Furthermore, we construct the necessary $gH$-subdifferential calculus specifically for these functions. Utilizing this newly developed calculus, we subsequently derive dual characterizations for the set of WSM of convex IVFs.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.346158364998701
+  },
+  {
+    "document_key": 37408,
+    "text": "Multi-modality datasets offer valuable complementary data for clinical predictions, yet substantial missing information in clinical cohorts restricts the applicability of multi-modal learning. Existing imputation strategies often struggle when missingness occurs across diverse modalities (such as image versus non-image) or when an entire modality is largely absent. This paper proposes addressing missing data imputation by modeling the joint distribution of multi-modal inputs. Inspired by the partial bidirectional generative adversarial net (PBiGAN), we introduce the Conditional PBiGAN (C-PBiGAN) method, which leverages conditional knowledge from one modality to impute another. Specifically, C-PBiGAN incorporates a conditional latent space within a missingness framework that jointly encodes available multi-modal data and applies a class regularization loss to the imputed values to recover discriminative features. To the best of our knowledge, this marks the first generative adversarial approach to multi-modal missing imputation by explicitly modeling the joint distribution of both image and non-image data. We evaluated the model using the National Lung Screening Trial (NLST) dataset and an independent external clinical cohort. Results demonstrate that C-PBiGAN significantly outperforms representative imputation methods in estimating lung cancer risk, achieving higher AUC scores than PBiGAN (up by +2.9% in the NLST dataset and +4.3% in the internal dataset, both with $p < 0.05$).",
+    "reached_token_limit": false,
+    "generation_seconds": 9.204073155000515
+  },
+  {
+    "document_key": 22510,
+    "text": "Spontaneous parametric down-conversion (SPDC) is widely recognized as a dependable method for generating entanglement, typically requiring a coherent laser beam to pump a nonlinear crystal. In this study, we overcome this constraint by employing a commercial light-emitting diode (LED) to pump the system and produce polarization-entangled photon pairs. This approach appears counterintuitive because LEDs possess extremely low spatial coherence; however, this property is imparted to the biphoton wavefunction during down-conversion. Through type-II phase-matching conditions, the process selectively filters specific frequencies of the LED light to participate in SPDC, enabling the creation of localized polarization Bell states despite global incoherence across the transverse plane. Our experimental results quantify the LED-induced polarization entanglement by calculating the violation of the Bell inequality. We obtained a Bell value of $S = 2.33 \\pm 0.097$, which clearly exceeds the classical limit of $S = 2$, thereby confirming quantum entanglement. Furthermore, this methodology may be adapted to generate entanglement using other natural light sources, such as sunlight and bioluminescence, offering potential for power-free quantum communication in outer space.",
+    "reached_token_limit": false,
+    "generation_seconds": 7.704704144998686
+  },
+  {
+    "document_key": 16871,
+    "text": "(Note: The complete technical report details the model developed by the Chung-Ang University and Korea University (CAU_KU) team for the Audio Deep Synthesis Detection (ADD) 2022 Challenge, specifically Track 1 focused on detecting low-quality fake audio. To address this environment, we implemented a Frequency Feature Masking (FFM) augmentation technique. This approach enabled spectrogram-based models, combined with mixup augmentation, to be applied effectively across five deep neural network architectures, all optimized for spoofing detection using mel-spectrogram and constant Q transform (CQT) features. This strategy resulted in our top submission achieving a 23.8% EER, securing 3rd place in Track 1.)",
+    "reached_token_limit": false,
+    "generation_seconds": 4.678296525999031
+  },
+  {
+    "document_key": 33584,
+    "text": "Models proposing spontaneous wavefunction collapse aim to explain the failure of quantum mechanics in macroscopic regimes, yet verifying these predictions remains difficult due to the challenge of distinguishing collapse signatures from background noise. This study proposes using a superconducting qubit to accurately detect the heating induced by collapse in a mechanical resonator. We demonstrate that strong coupling between the qubit and the resonator facilitates both rapid measurements and ground-state initialization, which significantly minimizes quasiparticle heating—a predicted dominant noise source. Furthermore, bulk acoustic wave resonances are found to enhance collapse-induced heating thanks to their exceptionally low dissipation. Collectively, this approach could enable definitive tests of collapse theories.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.1293118040011905
+  },
+  {
+    "document_key": 25334,
+    "text": "This paper examines the generalization error of two-layer neural networks tasked with determining the ground state of a $d$-dimensional hypercube's Schr\\\"odinger operator. It is demonstrated that, assuming the ground state belongs to a spectral Barron space, the convergence rate of this error remains independent of the dimension $d$. This initial assumption is validated through a newly proven regularity estimate for the ground state within the spectral Barron space. That estimate is established utilizing a fixed point argument derived from the Krein-Rutman theorem.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.562603541002318
+  },
+  {
+    "document_key": 25718,
+    "text": "Cyclotron Radiation Emission Spectroscopy (CRES) represents a contemporary method for measuring charged particle energies through the high-precision detection of emitted cyclotron frequencies. In CRES setups utilizing gas within the fiducial volume, the interplay between signals and noise can be modeled using hidden Markov models. We present a new application of the Viterbi algorithm to establish informational bounds on the optimal detection of these signals within this specific class of gas-filled experiments, yielding concrete constraints for the development of future reconstruction algorithms and detector designs. The robustness of the resulting decision rules has been validated through both Monte Carlo simulations and data from the Project 8 experiment.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.163039856000978
+  },
+  {
+    "document_key": 40342,
+    "text": "Utilizing probabilistic and analytic techniques derived from potential theory, this work explores Dirichlet problems linked to the Dunkl Laplacian $\\Delta_k$. Under specific constraints imposed on an open domain $D\\subset\\R^d$, we demonstrate the existence of a unique continuous function $h$, defined on the closure of $D$ and twice differentiable within $D$, satisfying $$ \\Delta_kh=0 \\quad\\textrm{in}\\;D\\quad\\textrm{and}\\quad h=f\\quad\\textrm{on}\\; \\partial D. $$ Additionally, we provide a probabilistic representation that characterizes this solution. The boundary function $f$ is required to be continuous on the Euclidean boundary $\\partial D$ of the domain.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.017039674999978
+  },
+  {
+    "document_key": 2681,
+    "text": "We propose \"exploration potential,\" a metric that quantifies the degree to which a reinforcement learning agent has investigated its environment class. Unlike information gain, this concept factors in the problem's reward structure, resulting in an exploration criterion that is both necessary and sufficient for asymptotic optimality—defined as achieving optimal behavior across the entire range of environmental classes. Furthermore, our multi-armed bandit experiments utilize exploration potential to demonstrate how various algorithms balance the trade-off between exploration and exploitation.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.0369566590015893
+  },
+  {
+    "document_key": 52107,
+    "text": "Just as the brain governs the human body, advanced Battery Management Systems (BMS) operate on lithium-ion systems. Their efficacy depends on battery models that are simultaneously rapid and precise; however, conventional equivalent circuit models and standard electrochemical models have fallen short due to a trade-off between predictive accuracy and computational complexity. This gap has become critical for emerging applications spanning wide current ranges, such as electric vertical take-off and landing aircraft, for which existing literature offers few viable models. To address this, the study introduces an innovative approach named BattX. Although structured as an equivalent circuit model, BattX mirrors the principles of a single-particle model that incorporates electrolyte and thermal dynamics, thereby uniting the strengths of both to achieve high efficiency, accuracy, and physical interpretability. The design utilizes multiple circuits to approximate key electrochemical and physical phenomena during charging and discharging. Complementing this, a multifaceted method was developed to design experiments and identify parameter groups using experimental data. Validation confirms that BattX accurately predicts battery voltage behavior across charging and discharging cycles at both low and high C-rates.",
+    "reached_token_limit": false,
+    "generation_seconds": 7.006610988002649
+  },
+  {
+    "document_key": 27429,
+    "text": "In high energy physics (HEP), particle collisions at facilities like CERN's Large Hadron Collider (LHC) ubiquitously generate jets, which consist of correlated particle collections. While machine learning (ML) generative models, specifically generative adversarial networks (GANs), offer significant potential for accelerating LHC jet simulations, no such models currently exist that operate directly on jets represented as particle clouds in momentum-space. This work addresses that gap by introducing JetNet, a novel dataset of particle clouds, and applying existing point-cloud GANs to it. The results were assessed using (1) 1-Wasserstein distances between high- and low-level features, (2) a newly created Fréchet ParticleNet Distance, and (3) and (4) metrics for coverage and minimum matching distance. Findings indicate that standard GANs are unsuitable for physics applications, prompting the development of a new Message Passing GAN (MPGAN). This MPGAN outperforms existing point-cloud architectures across nearly all metrics, demonstrating strong potential for HEP. Furthermore, JetNet is proposed as an open resource for the ML community to explore, with MPGAN established as a benchmark for future improvements. To enhance research accessibility and reproducibility, we have released an open-source JetNet Python package featuring interfaces for particle cloud datasets, implementations of various evaluation and loss metrics, and additional tools to support ML development in HEP.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.758936879999965
+  },
+  {
+    "document_key": 43164,
+    "text": "Resource-constrained networked autonomous systems must balance efficient task execution with effective resource use, though prioritizing conservation often degrades performance. We focus on developing strategies to manage the communication costs associated with agent measurements. Event triggering (ET) is a known method that trades communication frequency for estimation accuracy by transmitting data only when necessary, such as when Kalman filter innovations surpass a specific threshold. Without this data, agents can leverage implicit information to achieve results nearly comparable to constant data transmission. However, current methods lack a way to set these thresholds with formal guarantees regarding task performance. To address this, we introduce a novel belief space discretization technique that abstracts continuous space dynamics into a discrete Markov decision process, enabling scalable handling of threshold-dependent ET estimator error covariances. We subsequently apply an established probabilistic trade-off analysis tool to determine the complete set of optimal balances between resource usage and task performance, from which we derive an ET threshold selection strategy. Simulation results demonstrate that this approach identifies meaningful trade-offs between performance and energy efficiency with minimal computational overhead.",
+    "reached_token_limit": false,
+    "generation_seconds": 6.520383561000926
+  },
+  {
+    "document_key": 1551,
+    "text": "Inferring galaxy attenuation curves is frequently achieved through spectral energy distribution (SED) modeling, which simultaneously fits dust attenuation characteristics alongside other physical galaxy properties. This study evaluates how effectively SED modeling can derive these curves from broadband photometry and proposes a new, flexible model to enhance the accuracy of attenuation curve derivations. By fitting mock SEDs from the Simba cosmological simulation with the Prospector code, we assess different modeling approaches. We critique the commonly adopted uniform screen model and introduce a novel non-uniform screen model defined by the fraction of unobscured stellar light. This approach permits some stellar light to pass unattenuated, creating a more adaptable attenuation curve by separating UV from optical curve shapes. Implementing this non-uniform screen model significantly improves constraints on dust attenuation curves, reducing the median offset in UV attenuation from $-0.30$ dex under a uniform screen assumption to $-0.17$ dex. Additionally, this enhanced accuracy in modeling dust attenuation leads to better-inferred star formation rates (SFRs), lowering the average SFR offset by $0.12$ dex. Finally, we examine the effectiveness of this proposed model, highlighting limitations regarding star-dust geometry modeling and the constraints imposed by available SED observations.",
+    "reached_token_limit": false,
+    "generation_seconds": 7.759568550998665
+  },
+  {
+    "document_key": 62742,
+    "text": "Electron Beam Ion Sources (EBISs) generate highly charged ions by utilizing electron impact ionization. Unlike many other ion sources, EBISs produce ion beams with superior emittance and minimal energy spread, and they can deliver both direct current (DC) beams and ion pulses with various time structures. Additionally, these sources emit a broad spectrum of photons, including X-rays from the extreme ultraviolet down to visible light. This chapter reviews the operating principles and underlying physics of EBISs, discusses existing technical implementations, and examines their performance and applications through examples across basic research, technology, and medicine.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.798210626002401
+  },
+  {
+    "document_key": 6715,
+    "text": "This paper presents a classical algorithmic method for solving the k-satisfiability (k-SAT) problem, drawing inspiration from quantum amplitude amplification. Situated within the growing field of quantum-inspired classical algorithms, the study utilizes the Universal SAT (UniSAT) framework, which reformulates Boolean satisfiability as a non-convex global optimization problem within a real-valued space. Our proposed modification applies a conditioning function to the objective, thereby \"amplifying\" values at points representing optimal solutions. This method, named \"AmplifySAT,\" operates through a standard two-step sequence: applying an oracle-like function followed by a reflection about the mean. The paper concludes by exploring how this technique can be effectively deployed in classical digital or analog computing environments, while evaluating the advantages and constraints of AmplifySAT relative to established non-convex optimization methods such as simulated annealing and gradient descent.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.4613368780010205
+  },
+  {
+    "document_key": 42,
+    "text": "The tetrablock is defined as the set \\[ \\overline{\\mathbb{E}}= \\{ x \\in {\\mathbb{C}}^3: \\quad 1-x_1 z - x_2 w + x_3 zw \\neq 0 \\mbox{ whenever } |z| < 1, |w| < 1 \\}, \\] distinguished by its fascinating complex-geometric characteristics. As a domain, it is nonconvex yet polynomially convex and starlike with respect to the origin $0$. Its automorphism group is parameterized by ${\\mathrm{Aut}~} {\\mathbb{D}} \\times {\\mathrm{Aut}~} {\\mathbb{D}} \\times {\\mathbb{Z}}_2$, and its distinguished boundary $b\\overline{\\mathbb{E}}$ is topologically equivalent to the solid torus $\\overline{\\mathbb{D}} \\times {\\mathbb{T}}$. Within it lies a special subvariety, \\[ \\mathcal{R}_{\\mathbb{\\overline{E}}} = \\big\\{ (x_{1}, x_{2}, x_{3}) \\in \\overline{\\mathbb{E}} : x_{1}x_{2}=x_{3} \\big\\}, \\] known as the royal variety of $\\overline{\\mathbb{E}}$ and identified as a complex geodesic invariant under every automorphism of ${\\mathbb{E}}$. We utilize this geometry to construct an explicit and comprehensive structural theory for rational maps from the unit disc ${\\mathbb{D}}$ to $\\overline{\\mathbb{E}}$ that map the unit circle ${\\mathbb{T}}$ onto the distinguished boundary $b\\overline{\\mathbb{E}}$, termed rational $\\mathbb{ \\overline{E}}$-inner functions. We demonstrate that for any nonconstant rational $\\mathbb{ \\overline{E}}$-inner function $x$, the image $x(\\overline{\\mathbb{D}})$ either remains entirely within $\\mathcal{R}_{\\mathbb{\\overline{E}}}$ or intersects $\\mathcal{R}_{\\mathbb{\\overline{E}}}$ precisely $deg(x)$ times. Furthermore, we examine convex subsets of the collection $\\mathcal{J}$ comprising all such functions and analyze its extreme points.",
+    "reached_token_limit": false,
+    "generation_seconds": 15.426608178000606
+  },
+  {
+    "document_key": 17289,
+    "text": "Research area ontologies have demonstrated significant value in analyzing and interpreting scholarly data. This chapter introduces the Computer Science Ontology (CSO), the most extensive research area ontology currently available for Computer Science, alongside a discussion of its various practical applications. These applications facilitate high-level tasks including topic classification, metadata extraction, and book recommendations.",
+    "reached_token_limit": false,
+    "generation_seconds": 2.0483062530001916
+  },
+  {
+    "document_key": 61778,
+    "text": "Scanning tunneling spectroscopy operating in the high-bias regime, where the applied voltage surpasses the sample's work function, fails as a precise indicator of local density of states (LDOS) because the tunneling barrier varies with bias. Furthermore, high voltages often render constant-height techniques experimentally unfeasible, offering constant-current mode a practical advantage; however, this differential conductance becomes even less representative of the LDOS due to variations in tip height. This paper introduces a normalization method to retrieve the LDOS from high-bias scanning tunneling spectra obtained via either constant-current or constant-height configurations. We also expand this framework to incorporate the influence of in-plane momentum on the total current. The proposed scheme's validity is demonstrated using laterally confined field-emission resonances, which manifest as distinct, peaked spectral features characterized by specific in-plane momenta.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.370701542997267
+  },
+  {
+    "document_key": 63280,
+    "text": "Although numerous studies have successfully applied neural style transfer to the image domain by manipulating pixels, we contend that this approach is inadequate for representing paintings, which are fundamentally composed of brushstrokes rather than discrete pixels. We propose a novel method that optimizes parameterized brushstrokes to perform stylization, coupled with a simple differentiable rendering mechanism. This approach not only achieves significantly higher visual quality but also allows for granular control over the stylization process—for instance, by guiding brushstroke trajectories via user input. Qualitative and quantitative analyses confirm the benefits of utilizing this parameterized representation.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.625562268000067
+  },
+  {
+    "document_key": 51921,
+    "text": "Affective polarization, characterized by citizens' intense aversion to opposing parties and their members, has gained significant traction across numerous democracies. Key drivers of this phenomenon include economic struggles, social disparities, and racial or inter-group conflicts, particularly when these factors align with existing partisan divisions. This paper employs a cultural evolution framework to examine how these forces interact to create and sustain affective polarization. Specifically, we demonstrate that economic shocks can induce partisan sorting of group identities and affective polarization, which subsequently intensifies inherent inequalities between these groups. Conversely, our findings suggest a positive pathway: substantial redistribution of wealth via public goods could disrupt this reinforcing cycle and curb polarization growth. Furthermore, we test several theoretical forecasts by analyzing fifty years of U.S. survey data regarding inter-group polarization, racial group sorting, and affective polarization.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.1189470249992155
+  },
+  {
+    "document_key": 31560,
+    "text": "We present the Oracle-MNIST dataset, a collection of 616,808 (28×28) grayscale images featuring 30,222 ancient characters across 10 categories designed to benchmark pattern classification tasks, specifically targeting challenges related to image noise and distortion. The training subset includes a total of 27,222 images, while the test set comprises 300 images per class. Maintaining the same data format as the original MNIST dataset ensures direct compatibility with all existing classifiers and systems, although Oracle-MNIST presents a significantly more difficult classification challenge. The images display ancient characters affected by 1) severe, unique noises resulting from three millennia of burial and aging, and 2) highly varied writing styles of ancient Chinese scribes; these characteristics render the dataset ideal for realistic machine learning research. The dataset is freely accessible at https://github.com/wm-bupt/oracle-mnist.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.915502559000743
+  },
+  {
+    "document_key": 47439,
+    "text": "Introducing Typography-MNIST (TMNIST), a comprehensive dataset containing 565,292 grayscale, MNIST-formatted images that feature 1,812 distinct glyphs drawn from 1,355 Google Fonts across diverse typographic styles. These glyphs encompass common characters and symbols from over 150 modern and historical scripts, where each font style incorporates a specific subset of the total collection. Developed under the CognitiveType initiative—a project dedicated to advancing eye-tracking technologies for analyzing real-time type-cognition mapping and enabling computational typographic design based on cognitive attributes like readability—the resources associated with the dataset and the scripts required for generating these styled glyph images are open access via https://github.com/aiskunks/CognitiveType.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.783114837999165
+  },
+  {
+    "document_key": 35828,
+    "text": "Addressing the challenge of learning and reasoning about 3D molecular structures of varying sizes is a pivotal emerging task in machine learning, particularly for drug discovery. Equivariant Graph Neural Networks (GNNs) excel in this domain by simultaneously exploiting geometric and relational details; they propagate information between nodes to generate expressive representations, utilizing higher-order features to faithfully capture data geometry, such as inter-node directionality in intermediate layers. In this study, we introduce an equivariant GNN designed to function with Cartesian coordinates, thereby integrating directionality directly. Additionally, we implement a new attention mechanism that serves as a content- and spatial-dependent filter during inter-node information propagation. We validate our architecture's effectiveness in predicting the quantum mechanical properties of small molecules and demonstrate its advantages in addressing macromolecular challenges, specifically concerning protein complexes.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.075322863998736
+  },
+  {
+    "document_key": 599,
+    "text": "Given that early diagnosis and intervention are the most critical clinical aspects of managing cerebral palsy (CP), developing an efficient and interpretable automatic prediction system is vital. This study highlights a notable distinction in the movement frequency between CP infants and healthy individuals, enhancing prediction accuracy. Although existing deep learning approaches have not yet incorporated infants' movement frequency for CP forecasting, this paper introduces a frequency attention-informed graph convolutional network. Validated on two consumer-grade RGB datasets—MINI-RGBD and RVI-38—the proposed frequency attention module boosts both classification performance and system interpretability. Furthermore, we implement a frequency-binning method that preserves critical human joint position frequencies while eliminating noise. Our results achieve state-of-the-art performance on both datasets, demonstrating the efficacy of frequency data for non-intrusive CP prediction. Additionally, this work offers a viable solution for supporting the early diagnosis of CP in resource-limited regions with scarce clinical resources.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.837449941998784
+  },
+  {
+    "document_key": 60123,
+    "text": "We analyze the properties and evolution of Bright Central Galaxies (BCGs) and the surrounding intracluster light (ICL) within galaxy clusters identified in the overlapping regions of the Dark Energy Survey and Atacama Cosmology Telescope Survey (DES-ACT), spanning a redshift interval of $0.20 < z < 0.80$. Using this sample, we find no evolution in the ICL's stellar content (within 50–300\\,kpc) across the redshift range for clusters with $\\log_{10}(M_{\\rm 200m,SZ}/M_\\odot) > 14.4$. We also determine the stellar mass–halo mass (SMHM) relation for the combined BCG+ICL system, observing that the slope $\\beta$, which describes the dependency of $M_{\\rm 200m,SZ}$ on BCG+ICL stellar mass, steepens with radius. This indicates that the outer regions correlate more strongly with the halo than the central regions, supporting a two-phase growth model where recent growth ($z < 2$) occurs beyond the BCG's core. Furthermore, when comparing our observed SMHM results to the IllustrisTNG 300-1 hydrodynamic simulations, we note moderate qualitative agreement regarding the amount of diffuse light; however, the simulations exhibit a steeper SMHM slope and lower intrinsic scatter, likely due to the lack of projection effects. We also identify a color gradient in the ICL where the outskirts are bluer than the core. Finally, for lower-mass clusters ($\\log_{10}(M_{\\rm 200m,SZ}/M_\\odot) < 14.59$), we detect a modest evolution in the color gradient slope with lookback time. Combined with the lack of stellar mass growth, this suggests that lower-mass clusters have experienced more recent growth driven by tidal stripping compared to their higher-mass counterparts.",
+    "reached_token_limit": false,
+    "generation_seconds": 12.616401166997093
+  },
+  {
+    "document_key": 53459,
+    "text": "We establish completeness findings for Bayesian network inference concerning two specific parameterizations: the count of variables and the topological vertex separation number. To facilitate this, we define the parameterized complexity classes $\\mathsf{W[1]PP}$ and $\\mathsf{XLPP}$, which correspond to $\\mathsf{W[1]}$ and $\\mathsf{XNLP}$ analogously to how $\\mathsf{PP}$ relates to $\\mathsf{NP}$. The latter parameter functions as a directed acyclic graph equivalent to pathwidth, representing a stricter constraint than the frequently utilized treewidth. Grounded in a recent conjecture, these completeness outcomes for this parameter imply that deterministic inference algorithms necessitate exponential space relative to pathwidth and, consequently, treewidth. Ultimately, these findings aim to refine the understanding of the parameterized complexity of Bayesian inference and clarify its computational demands regarding both temporal and spatial resources.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.596019625001645
+  },
+  {
+    "document_key": 58900,
+    "text": "With the global shift toward data-centric industries, the need for automated algorithms that transform scanned document images into machine-readable data is increasing rapidly. Beyond enabling digitization for advanced analytics, these systems automate processes that previously required manual inspection. Although Optical Character Recognition (OCR) has largely resolved converting characters from images to text, extracting table semantics has remained relatively overlooked. The recognition of tables involves two primary components: detecting the table and understanding its structural layout. Previous research typically addressed only one of these tasks separately, often ignoring real-world conditions such as rotated images or intra-document noise. Recently, there has been a move toward deep learning and transfer learning for table structure recognition, driven by a scarcity of large-scale datasets. This paper introduces a multimodal pipeline called Multi-Type-TD-TSR, which provides a complete end-to-end solution. It employs state-of-the-art deep learning for detection and classifies tables into three categories based on borders. For structure recognition, we apply a deterministic, non-data-driven algorithm applicable to all table types; furthermore, we detail two auxiliary algorithms—one for unbordered and one for bordered tables—that serve as foundations for the main recognizer. Evaluation on the ICDAR 2019 dataset demonstrates that Multi-Type-TD-TSR achieves state-of-the-art performance.",
+    "reached_token_limit": false,
+    "generation_seconds": 7.7715883780001604
+  },
+  {
+    "document_key": 20682,
+    "text": "Knowledge Graphs like DBpedia and Freebase often suffer from incomplete entity type data because of limitations in automated generation or manual curation. Assigning semantic categories to entities within these graphs, known as entity typing, is addressed by this paper through a new method called GRAND. GRAND enhances the embedding of graph nodes by combining graph walk strategies from RDF2vec with textual descriptions of entities. The process involves using RDF2vec to generate graph walks and then applying a language model to derive node embeddings, revealing that both the walk generation strategy and the embedding model critically impact task performance. Empirical results on the DBpedia and FIGER benchmarks demonstrate that GRAND surpasses baseline approaches for both fine and coarse-grained entity classes. Specifically, the optimal performance is achieved by merging order-aware RDF2vec variants with the contextual embeddings derived from textual entity descriptions.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.1704889069987985
+  },
+  {
+    "document_key": 37197,
+    "text": "**Do-calculus enables the estimation of an action's interventional distribution based on an observed joint probability distribution within a specific causal structure.** While every identifiable causal effect can theoretically be derived using Do-calculus rules, these rules themselves do not explicitly indicate whether a specific effect is identifiable. To address this, Shpitser and Pearl developed an algorithm designed to determine joint interventional distributions in causal models featuring unobserved variables, which form directed acyclic graphs (DAGs). This algorithm operates by repeatedly applying Do-calculus rules alongside standard probability properties; it either successfully derives an expression for the causal distribution or concludes that the effect is non-identifiable. The paper introduces the R package `causaleffect`, which implements this algorithm, and demonstrates its functionality using practical examples.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.856230104000133
+  },
+  {
+    "document_key": 28030,
+    "text": "For the range of $0 \\leq k \\leq 2$, we derive unconditional, sharp upper limits for the $k$-th moments of the family of quadratic Dirichlet $L$-functions evaluated at their central points.",
+    "reached_token_limit": false,
+    "generation_seconds": 1.585218487001839
+  },
+  {
+    "document_key": 15077,
+    "text": "This paper presents a framework utilizing differential dynamic programming (DDP) to generate polynomial trajectories for differentially flat systems. Unlike previous literature that relies on linear equations with growing dimensions to represent multiple polynomial segments, this work adopts a state-space perspective that reduces the linear system to one with a fixed state dimension and a finite horizon, thereby automatically satisfying continuity requirements between consecutive polynomials. As a result, constrained trajectory planning problems (regardless of whether time is being optimized) are transformed into discrete-time, finite-horizon optimal control problems subject to inequality constraints, which can be solved using the recently developed interior-point DDP (IPDDP) algorithm. Additionally, for unconstrained trajectory generation with a preallocated time horizon, it is demonstrated that the problem constitutes a linear-quadratic tracking (LQT) task equivalent to a single exact iteration of the DDP algorithm. All proposed algorithms exhibit linear complexity relative to the number of segments. Theoretical effectiveness is supported by numerical comparisons against state-of-the-art methods and physical experiments, and the implementation source code will be provided.",
+    "reached_token_limit": false,
+    "generation_seconds": 6.567653475998668
+  },
+  {
+    "document_key": 15581,
+    "text": "Cosmic rays (CRs) are considered a significant feedback mechanism within star-forming galaxies, potentially providing pressure support and generating outflows. Through multidimensional CR-magnetohydrodynamic simulations incorporating streaming and diffusion transport, we examined wind initiation from a hydrostatic atmosphere driven by CRs. We compared simulated systems against a theoretical Eddington limit for CR flux where the CR force surpasses gravity. When scaling these findings to star-forming galaxies, we conclude that CRs likely drive outflows across a wide range of star formation conditions. The study quantifies momentum and energy exchange between CRs and gas, as well as mass outflow rates under varying assumptions regarding the dominance of streaming versus diffusion. In simulations involving streaming, the CR acoustic instability grows and saturates; however, CRs and gas remain tightly coupled, with CR momentum efficiently transferred to the gas even during this instability. Increased CR fluxes result in greater energy transfer to the gas, producing stronger outflows. Specifically, when streaming occurs, most transmitted energy converts into Alfvén wave heating of the gas, raising its pressure and internal energy, resulting in a reduced fraction contributing to the outflow's kinetic energy. Additionally, we modeled runs with radiative cooling, which altered gas temperature and pressure profiles but did not significantly affect mass outflows under super-Eddington CR fluxes.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.416734237998753
+  },
+  {
+    "document_key": 34293,
+    "text": "We utilize the Halperin-Mazenco formalism embedded within Gross-Pitaevskii theory to analyze the kinematics and nucleation processes of quantum vortices in a two-dimensional, stirred Bose-Einstein condensate. A smooth defect density field representing superfluid vorticity is introduced as a topologically conserved quantity. Leveraging this defect density field and its corresponding current density allows us to examine precursor pattern formations within an obstacle's repulsive potential and identify when vortex nucleation and shedding begin. Our findings reveal that phase slips occur inside hard potentials without prior vortex nucleation, while in soft potentials, they only emerge once the stirring velocity exceeds a critical threshold, triggering nucleation. Furthermore, the Halperin-Mazenco formalism serves as an elegant and accurate approach for deriving point vortex dynamics directly from the Gross-Pitaevskii equation.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.365330071999779
+  },
+  {
+    "document_key": 33683,
+    "text": "*In this study, we investigate the numerical resolution of inverse eigenvalue problems through the lens of machine learning. We focus on two specific challenges: the inverse Strum-Liouville problem for symmetric potentials and the inverse transmission problem for spherically symmetric refractive indices. Initially, direct problems are solved to generate the necessary eigenvalue datasets for training. Subsequently, we apply multiple supervised regression models—k-Nearest Neighbours, Random Forests, and Multi-Layer Perceptron—to solve various inverse instances. These cases involve determining unknown potentials and refractive indices based on a limited set of lowest eigenvalues. Our results demonstrate that, when parameters are appropriately tuned, these machine learning approaches can effectively provide numerical solutions to the analyzed inverse eigenvalue problems.*",
+    "reached_token_limit": false,
+    "generation_seconds": 4.745524319998367
+  },
+  {
+    "document_key": 23533,
+    "text": "Individuals exhibit varying responses to inspirations during brainstorming sessions. Although prior research on large-scale ideation has examined timing, inspiration similarity, and integration, these areas overlook personal preferences regarding motivational inputs. This study addresses that gap by introducing a classification of ideators into two distinct groups: inspiration seekers and inspiration avoiders, based on a co-located study with 15 participants. These findings guided the development of a user model in the second phase, which was operationalized using both rule-based and random forest classifiers. Validating this model through an online experiment involving 380 participants, we confirmed the existence of these ideator types; specifically, seekers gained from available inspiration, whereas avoiders were detrimentally affected. The random forest classifier successfully identified user types with 73% accuracy within just three minutes of ideation. These results demonstrate the potential of this user model for enhancing large-scale ideation processes, offering a pathway for future work to design adaptive systems that personalize inspiration recommendations.",
+    "reached_token_limit": false,
+    "generation_seconds": 6.188837440000498
+  },
+  {
+    "document_key": 28982,
+    "text": "This paper investigates the holographic dual of asymptotically anti-de Sitter black branes within an Einstein-Yang-Mills framework featuring a non-minimal coupling between the Riemann and Yang-Mills fields. We first derive a planar black hole solution valid to the first order in $q_2$, followed by the calculation of the color non-abelian direct current conductivity and the ratio of shear viscosity to entropy density for this configuration. Our findings indicate that the ratio of shear viscosity $\\eta$ to entropy density $s$ meets the Kovtun, Son, and Starinets (KSS) bound, yielding a value proportional to $\\frac{1}{4\\pi}$. In contrast, the computed conductivity represents a novel result when expanded to first order in $q_2$.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.149738575997617
+  },
+  {
+    "document_key": 62768,
+    "text": "Advanced sign language generation systems currently fall short in expressiveness and naturalness because they concentrate solely on manual gestures while overlooking the grammatical, semantic, and affective roles of facial expressions. This study aims to enhance the semantic representation of sign language by anchoring facial expressions. We investigate how modeling the interplay between text, gloss, and facial expressions impacts the performance of sign generation. Specifically, we introduce a Dual Encoder Transformer that generates both manual signs and corresponding facial expressions by leveraging similarities and differences within text and sign gloss annotations. By incorporating facial muscle activity to convey the intensity of manual signs, this work pioneers the use of facial action units in sign language generation. Extensive experiments demonstrate that our proposed model significantly improves the quality of automated sign language generation.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.788305938996928
+  },
+  {
+    "document_key": 15863,
+    "text": "It is commonly accepted that a comprehensive theory of quantum gravity must be background independent and possess diffeomorphism invariance. At its broadest scope, the latter encompasses field redefinitions that act as diffeomorphisms within configuration space. We demonstrate that any path-integral framework applied to quantum gravity generates a conflict between these two attributes, rendering their simultaneous validity impossible.",
+    "reached_token_limit": false,
+    "generation_seconds": 2.4721684149990324
+  },
+  {
+    "document_key": 2180,
+    "text": "The Beijing Spectrometer (BESIII) collaboration conducts research into $e^+e^-$ collisions within the tau-charm energy range to investigate a wide variety of subjects. Its scope includes examining light mesons and baryons, analyzing charmonium (specifically exotic mesons and baryons containing charmonium) as well as charmed counterparts, exploring QCD and tau physics, and searching for new physics. This Snowmass white paper details BESIII's achievements and future potential across these diverse fields.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.2692133609998564
+  },
+  {
+    "document_key": 36763,
+    "text": "For any two knots K and J in the three-sphere, we examine the collection of integer quadruplets (g, x, y, z) indicating the existence of a genus-g cobordism from K to J containing x, y, and z critical points of index 0, 1, and 2, respectively. After outlining the fundamental conditions these sets must adhere to, we construct membership obstructions derived from homological invariants associated with cyclic and metacyclic branched covering spaces. The discussion is supported by multiple examples. The analysis culminates in a specific case showing that for every pair of integers g and n, there is a ribbon knot K such that any genus-g cobordism between K and its reverse, K^r, requires at least n critical points at each index level.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.979422997999791
+  },
+  {
+    "document_key": 24522,
+    "text": "The heat pulse technique is a standard approach for measuring thermal diffusivity, yet both the measurement and analysis processes become complex when applied to heterogeneous, highly porous materials. This study examines two varieties of open-cell carbon foams that share identical dimensions but differ in porosity. Recent findings indicate that such complex structures may exhibit \"over-diffusive\" propagation, a phenomenon deviating from Fourier laws. The Guyer-Krumhansl equation is proposed as a robust continuum model for capturing this transient thermal behavior. To ensure accurate determination of thermal parameters, this work employs a recent, advanced evaluation method based on the analytical solution of the Guyer-Krumhansl equation. Our results reveal that while high porosity is a necessary condition for observing non-Fourier behavior, it is not sufficient on its own. Furthermore, these non-Fourier effects depend on the specific level of porosity, and in some cases, porous samples still adhere to Fourier's law. These observations provide the foundational insights needed to distinguish the specific heat transfer mechanisms and their respective timescales, which collectively define the observed non-Fourier dynamics.\n\nKeywords: flash experiments, non-Fourier heat conduction, highly porous carbon foams.",
+    "reached_token_limit": false,
+    "generation_seconds": 7.45685250400129
+  },
+  {
+    "document_key": 46972,
+    "text": "# This Document aims to give a self-contained account of the parts of abelian group theory that are most relevant for algebraic topology. It is almost purely expository, although there are some slightly unusual features in the treatment of tensor products, torsion products and Ext groups.",
+    "reached_token_limit": false,
+    "generation_seconds": 1.7379675459997088
+  },
+  {
+    "document_key": 45063,
+    "text": "Accurate and rapid channel estimation is fundamental for next-generation wireless networks designed for various vehicular and low-latency applications. Recently, deep learning (DL) methods have been investigated as an efficient substitute for traditional least-square (LS) and linear minimum mean square error (LMMSE) techniques. Unlike LMMSE, DL approaches operate without requiring prior channel statistics. However, few of these methods have been deployed on system-on-chips (SoCs), preliminary studies indicate their complexity surpasses that of the entire physical layer (PHY), and high latency remains a significant issue. This paper presents the design and implementation of an LS-based channel estimation system augmented by a deep neural network (DNN), referred to as LSDNN, on a Zynq multi-processor SoC (ZMPSoC). We highlight the performance improvements of LSDNN over conventional LS and LMMSE schemes. By leveraging software-hardware co-design, word-length optimization, and reconfigurable architectures, our results demonstrate that the LSDNN architecture outperforms LS and LMMSE across diverse conditions, including varying signal-to-noise ratios (SNR), pilot counts, preamble formats, and wireless channel characteristics. Additionally, we assessed the power, performance, and area (PPA) of both LS and LSDNN application-specific integrated circuit (ASIC) designs implemented in 45 nm technology, proving that word-length optimization significantly enhances PPA in these ASIC realizations.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.821247813997616
+  },
+  {
+    "document_key": 23164,
+    "text": "Long-lived particles (LLPs) represent a highly promising avenue for physics Beyond the Standard Model (BSM), characterized by significant discovery potential and distinctive experimental difficulties. While the search efforts for LLPs at the Large Hadron Collider (LHC) achieved substantial progress during Run 2, numerous key areas of parameter space remain unexplored. Developing and expanding dedicated triggers is essential to enhance the sensitivity of these searches and fully utilize forthcoming data; consequently, trigger strategies have become a focal point of recent discussions in the LLP literature, as well as in the LLP@LHC Community workshops and experimental meetings. This paper compiles concepts generated during these sessions, integrating them with ongoing initiatives within the experimental collaborations. We outline the theoretical underpinnings of elusive LLP signals and explore specific trigger strategies capable of significantly extending the LHC's reach. By serving as a catalyst for continued innovation, this document aims to advance the LLP@LHC physics programme for both phenomenological and experimental researchers.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.895484749999014
+  },
+  {
+    "document_key": 39386,
+    "text": "With increasing interaction between humans and machine learning agents, there is a growing concern that agents optimized solely for task performance using performance-based feedback may breach societal norms or cause harm. Value alignment defines intelligent agents as those dedicated exclusively to human-beneficial goals and non-harmful conduct. We present a method for value-aligned reinforcement learning where agents are trained using a dual reward system: a conventional reward for task completion and an additional signal derived from a normative behavior model designed to classify text based on whether it aligns with societal norms. By employing variations of policy shaping, we balance these two reward streams to generate policies that are both high-performing and perceived as compliant with norms. Our evaluation applies this alignment technique within three interactive text environments, each constructed to task agents while simultaneously creating opportunities for them to choose between task completion and engaging in normative or altruistic acts.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.191946890998224
+  },
+  {
+    "document_key": 22408,
+    "text": "Based on roughly $37 pb^{-1}$ of data gathered by LHCb in 2010, an analysis determines the effective lifetime of the $B^0_s\\rightarrow K^+K^-$ decay. This measurement, established through two complementary methods, allows for constraints on potential new physics processes affecting the $B^0_s$ meson system and yields a result of $\\tau_{B^0_s\\to K^+K^-} = 1.440 \\pm 0.096 (stat) \\pm 0.008 (syst) \\pm 0.003 (model)$ ps.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.21260090999931
+  },
+  {
+    "document_key": 36556,
+    "text": "This study investigates a variation of the target defense problem involving one defender aiming to intercept a series of successive intruders. The intruders strive to breach the target's boundary while evading capture. The game reset mechanism is triggered immediately when an intruder either breaches the target or is captured; upon this event, a new intruder emerges from a random point on a fixed circle encircling the target. Consequently, the defender's position at the conclusion of a game serves as its starting point for the next one, compelling both parties to adopt strategies that benefit their immediate and future encounters. Depending on the information accessibility for each participant, the scenario is split into partial and full information phases. Assuming specific constraints on sensing range and velocity, we examine the strategies employed in both phases. Using concepts such as engagement surfaces and capture circles, we determine equilibrium strategies for both players designed to maximize the capture rate. Finally, we calculate the capture percentage for both finite and infinite sequences of incoming threats.",
+    "reached_token_limit": false,
+    "generation_seconds": 6.07290013599777
+  },
+  {
+    "document_key": 37690,
+    "text": "This work introduces a method for remotely preparing a two-particle state, employing either two Einstein-Podolsky-Rosen pairs or two partially entangled two-particle states as the quantum channel, and determines the probability of its successful execution.",
+    "reached_token_limit": false,
+    "generation_seconds": 1.581589831999736
+  },
+  {
+    "document_key": 49932,
+    "text": "By providing an exact solution for the collision dynamics of hard spheres moving through cylindrical pores—the simplest representation of a regularly porous membrane—we use nonequilibrium, event-driven molecular dynamics to demonstrate that the permeability $P$ of hard spheres (size $\\sigma$) via cylindrical pores (size $d$) adheres to a hindered diffusion mechanism driven by size exclusion, scaling as $P \\propto (1-\\sigma/d)^2$. Under this relationship, the separation of binary mixtures containing large and small particles reveals a linear correlation between $\\alpha^{-1/2}$ and $P^{-1/2}$, where $\\alpha$ and $P$ represent the selectivity and permeability of the smaller species, respectively. Furthermore, the average permeability across polydisperse pore systems equals the sum of the individual pore permeabilities, weighted by the ratio of each single pore's area to the total pore area.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.747771921000094
+  },
+  {
+    "document_key": 12844,
+    "text": "This study introduces the MagOD system: a spectrophotometer paired with electromagnets designed for analyzing suspensions of magnetotactic bacteria, though it is equally capable of testing other magnetic cells and particles. To facilitate replication, we made all necessary resources public, including 3D printing files for the enclosure, electronic schematics, circuit board layouts, and the microcontroller software. We evaluated MagOD's performance against adapted commercial spectrophotometers. Furthermore, we demonstrated its capabilities by measuring the absorbance of magnetotactic bacteria relative to their orientation in the light path and their realignment speed following a 90-degree field rotation. We also tracked bacterial culture development over five days and monitored velocity distributions within a one-hour window. Although the MagOD spectrophotometer is simple to build and cost-efficient, it enables the extraction of various magnetic field-dependent parameters from magnetotactic bacterial suspensions. Consequently, this instrument will significantly aid the research community in understanding and applying this fascinating micro-organism.",
+    "reached_token_limit": false,
+    "generation_seconds": 6.467135631999554
+  },
+  {
+    "document_key": 15639,
+    "text": "The Extreme-ultraviolet Stellar Characterization for Atmospheric Physics and Evolution (ESCAPE) mission, designated as an astrophysics Small Explorer, utilizes ultraviolet spectroscopy (EUV: 80–825 Å and FUV: 1280–1650 Å) to investigate the high-energy radiation surrounding nearby stars within the habitable zones. ESCAPE delivers the inaugural comprehensive analysis of stellar EUV and coronal mass ejection (CME) environments, factors that are critical to determining the habitability of rocky exoplanets. Scheduled for a two-year science phase, the mission will furnish the necessary stellar context to pinpoint exoplanetary systems most amenable to supporting life and will serve as a strategic roadmap for NASA's prospective life-detection initiatives. This objective is achieved with an approximate 100-fold improvement in EUV efficiency compared to prior missions. The observatory features a grazing-incidence telescope coupled with an EUV and FUV spectrograph. Its scientific instrument suite derives from earlier ultraviolet and X-ray hardware, incorporating grazing-incidence optical components and photon-counting detectors utilized across various NASA astrophysics, heliophysics, and planetary science endeavors. The spacecraft platform itself is the versatile and heritage-rich Ball Aerospace BCP Small bus, with data archives hosted at the Mikulski Archive for Space Telescopes (MAST).",
+    "reached_token_limit": false,
+    "generation_seconds": 8.42402984599903
+  },
+  {
+    "document_key": 51683,
+    "text": "Deep learning-based segmentation often demands cost-effective methods due to massive input sizes or restricted computational resources. Standard approaches uniformly downsample images to manage memory limits, under the premise that every pixel holds equal value. However, we show that this uniformity can degrade performance since segmentation difficulty varies across spatial regions. To address this, we propose a learnable downsampling module optimized jointly with the segmentation model in an end-to-end manner. Our approach frames the task as optimizing sampling density distributions based on low-resolution observations of input images. To prevent degenerate solutions—such as excessively sampling uninformative background areas—we introduce a regularisation term that steers sampling points toward object boundaries. Consequently, the module learns to increase sampling density in challenging areas, enhancing overall segmentation accuracy. Experiments on high-resolution benchmarks for street views, aerial imagery, and medical images confirm significant improvements in the accuracy-efficiency trade-off compared to uniform downsampling and other recent advanced methods.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.729013936997944
+  },
+  {
+    "document_key": 55092,
+    "text": "Sketch-based image manipulation is an interactive editing process where images are altered based on user-provided sketches. Current approaches generally frame this task as conditional inpainting, necessitating that users draw an additional mask to specify the area of modification alongside the sketch. In this framework, the masked areas act as holes filled by an inpainting model guided by the sketch. While this formulation simplifies data acquisition through random masking and edge extraction, and eases model design, it complicates the user experience and wastes potential information within the masked zones. To address this, we introduce a novel paradigm called mask-free local image manipulation, which relies solely on sketch inputs and leverages the full original image. In this setup, the model automatically identifies the target modification region and encodes it into a structure-agnostic style vector using both the image and the sketch. A generator then creates the new image content based on these inputs, and the final output is generated by blending the synthesized content into the identified region of the original image. Our approach supports self-supervised training by learning to reconstruct image regions from the style vector and sketch. This method offers a simpler, more intuitive user workflow and yields superior results compared to prior techniques. Additional results, code, and an interactive demo can be found at \\url{https://zengxianyu.github.io/sketchedit}.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.168709233999834
+  },
+  {
+    "document_key": 47786,
+    "text": "This study examines techniques for extracting information, specifically entity recognition and relation classification, from scientific literature within the information technology domain. While scientific publications offer significant insights into cutting-edge advancements, managing the exponential growth of data remains a laborious challenge. This paper introduces several adaptations of methods tailored for the Russian language and presents experimental results comparing lexical keyword extraction, vocabulary-based approaches, and various neural network models. Although English scientific corpora for these tasks are well-established and widely utilized, equivalent datasets for Russian remain inaccessible to the public. To address this gap, we introduce RuSERRC, a new corpus of Russian scientific texts comprising 1,600 unlabeled documents and 80 labeled with entities and semantic relations covering six relation types. Both the dataset and the associated models can be accessed at https://github.com/iis-research-team. We anticipate these resources will be valuable for advancing research and developing information extraction systems.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.5169825260018115
+  },
+  {
+    "document_key": 59963,
+    "text": "The transverse spherocity variable serves as an event structure metric that effectively segregates data into hard and soft process components, corresponding to event classes characterized by few or many multi-parton interactions (MPI), respectively. Recent experimental findings from small systems at the LHC highlight the significance of this transverse spherocity for event classification. This contribution examines identified particle production dynamics in Xe-Xe collisions at $\\sqrt{s_{NN}} = 5.44$ TeV utilizing the AMPT (A Multi-Phase Transport) model alongside the recently developed Angantyr model, integrated within PYTHIA8. We present an analysis of the transverse momentum spectra of identified particles for soft (isotropic) and hard (jetty-like) events across various centrality intervals.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.8076396440010285
+  },
+  {
+    "document_key": 61312,
+    "text": "For a quaternionic slice regular function $f$, we propose a direct and effective method to calculate the coefficients of its spherical expansion at any point. These coefficients are expressed using spherical and slice derivatives of the original function. Following this, we juxtapose the coefficients of $f$ with those of its slice derivative $\\partial_{c}f$, thereby deriving a countable set of differential equations that any slice regular function must satisfy. All results are rigorously proven with full detail and supported by several illustrative examples. Additionally, alternative proofs are provided for certain findings.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.4883301299996674
+  },
+  {
+    "document_key": 2313,
+    "text": "Symbolic regression comprises a collection of methods designed to extract analytical expressions from data. By utilizing closed-form formulas, these approaches offer significant benefits, including the potential for discovering new scientific laws, providing explainable results, facilitating feature engineering, and enabling rapid inference. In parallel, deep learning methods have demonstrated remarkable capabilities in modeling intricate patterns. This paper seeks to apply a recent end-to-end symbolic regression technique, known as the Equation Learner (EQL), to generate an analytical formula for forecasting wind speeds. We demonstrate that a reasonably accurate analytical equation can be derived for short-term predictions using a limited set of features.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.8295601179997902
+  },
+  {
+    "document_key": 8225,
+    "text": "In the context of projective hyperplane arrangements, this study investigates conditions based on combinatorial data that determine the ESV-calculability of monodromy eigenspaces within the first cohomology of the Milnor fiber, specifically for eigenvalues of order $m>1$. Through Artin's theorem, these problems can be simplified to those involving line arrangements. However, these sufficient conditions are frequently unmet when the arrangement's combinatorial structure exhibits high complexity or efficiency. To address this, we define the concepts of $m$-efficiency and $m$-complexity for $m\\ge 3$. The $m$-efficiency is quantified as the average number of intersections on a single line where the multiplicity is a multiple of $m$. In numerous instances, a sufficient condition holds true if this value is at most 2, though specific exceptions exist, particularly for $m=3$. Furthermore, $m$-complexity represents the maximum count of edges incident to any single vertex in the corresponding $m$-graph. We demonstrate that when this value does not exceed $(m+1)/2$, the aforementioned sufficient condition is satisfied.",
+    "reached_token_limit": false,
+    "generation_seconds": 7.3071040060021915
+  },
+  {
+    "document_key": 21885,
+    "text": "Scientific computing remains an under-addressed niche within program synthesis, a vibrant field spanning academia, government labs, and private sector. Although the technique has achieved notable wins, practical applications specific to scientific computing remain constrained. This report examines pertinent program synthesis efforts tailored for high-performance computing, highlights existing accomplishments, and identifies avenues for future research. The work originated from the virtual Workshop on Program Synthesis for Scientific Computing, conducted on August 4–5, 2020 (https://prog-synth-science.github.io/2020/).",
+    "reached_token_limit": false,
+    "generation_seconds": 3.4195757110028353
+  },
+  {
+    "document_key": 6420,
+    "text": "This work introduces Mitiq, a Python package designed for mitigating errors on noisy quantum computers. By combining classical post-processing with quantum sampling methods during minimal overhead, error mitigation techniques can significantly reduce noise impacts on near-term quantum hardware. Mitiq offers an extensible toolkit encompassing various approaches, such as zero-noise extrapolation, probabilistic error cancellation, and Clifford data regression. Built for compatibility with generic backends and diverse quantum software frameworks, the library showcases its utility and features through code examples and outlines contribution guidelines. Additionally, we illustrate the application of error mitigation on noisy simulators and physical superconducting processors from IBM and Rigetti.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.057999564000056
+  },
+  {
+    "document_key": 23779,
+    "text": "Evaluating the expectation value of an arbitrary observable $A \\in \\mathbb{C}^{2^n \\times 2^n}$ using naive Pauli measurements necessitates processing a large number of terms. To address this, we introduce the \"extended Bell measurement method,\" an analytical approach that efficiently groups the $4^n$ matrix elements into at most $2^{n+1}$ sets for concurrent measurements within $O(nd)$ time, where $d$ represents the count of non-zero entries in $A$. This grouping is especially efficient when $A$ is a band matrix; if the bandwidth is $k = O(n^c)$, the number of measurement groups scales as $O(n^{c+1})$. Furthermore, when non-zero elements densely populate the band, the variance achieves $O((n^{c+1}/2^n)\\,{\\rm tr}(A^2))$, which is significantly lower than that of current methods. The protocol demands only a minimal overhead of gates per measurement: one Hadamard, one phase, and up to $n-1$ CNOT gates. Experiments conducted on an IBM-Q system confirm the scheme's computational efficiency and scalability against state-of-the-art techniques, with source code available at https://github.com/ToyotaCRDL/extended-bell-measurements.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.346000771001854
+  },
+  {
+    "document_key": 37903,
+    "text": "Over ten million people globally suffer severe visual deficits due to retinal degenerative diseases, prompting the development of retinal prostheses aimed at restoring sight. Similar to cochlear implants, these devices electrically stimulate remaining retinal cells to produce visual phosphenes; however, current prosthetic vision remains highly limited. Instead of attempting to recreate natural eyesight, there is significant potential in adapting advanced computer vision algorithms as image processing tools to enhance prosthetic utility. This study integrates deep learning-based scene simplification with a psychophysically validated computational model of the retina to predict realistic simulated prosthetic vision. Additionally, we evaluate how effectively this approach aids non-implant users (sighted partners or virtual patients) in understanding scenes across diverse outdoor environments. Our results indicate that object segmentation supports scene comprehension more effectively than models relying on visual saliency or monocular depth estimation. Furthermore, we emphasize the necessity of grounding theoretical predictions in biologically accurate models of phosphene morphology. Ultimately, this research offers the promise of significantly enhancing the functionality of prosthetic vision for individuals blinded by retinal degeneration.",
+    "reached_token_limit": false,
+    "generation_seconds": 6.8878107519994956
+  },
+  {
+    "document_key": 25139,
+    "text": "Quantum computing is transitioning from theory to practice, a shift complicated by the challenges of deploying physical qubits that are highly susceptible to environmental disturbances. These pervasive quantum noises negatively impact quantum computational models, driving significant research into correction and mitigation strategies. However, this study questions whether such noises are inherently detrimental. We introduce a framework known as quantum noise-induced reservoir computing, demonstrating that specific abstract quantum noise models can enhance the processing capabilities of temporal data. We validate this approach through various benchmarks, analyzing information processing capacity to elucidate the framework's mechanism and memory characteristics. Our implementation across multiple IBM quantum processors confirmed the model and revealed similar memory profiles. Notably, results indicate a surprising positive correlation between high device noise levels, error rates, and increased information processing capacity. Ultimately, our research paves the way for repurposing quantum computer noise to create more sophisticated information processors.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.589962791997095
+  },
+  {
+    "document_key": 33313,
+    "text": "This study examines two recently introduced techniques for deriving a priori lower bounds on the minimum of general integral variational problems. Both methods—utilizing either \"occupation measures\" (Korda et al., Chapter 10 of *Numerical Control: Part A*, Elsevier, 2022) or a \"pointwise dual relaxation\" approach (Chernyavsky et al., arXiv:2110.03079)—yield identical lower bounds provided a coercivity hypothesis ensures strong duality. Leveraging a minimax argument, we demonstrate that these techniques accurately evaluate the minimum for one-dimensional, scalar-valued, or convex multidimensional problem classes. Conversely, for generic problems, we conjecture that the methods fail to capture the true minimum, resulting in non-sharp lower bounds. We substantiate this claim with two counterexamples: first, a one-dimensional, scalar-valued case featuring non-convex constraints; and second, a multidimensional case exhibiting a distinct form of non-convexity. The second example highlights how multiple dimensions permit nonlinear constraints on gradient fields that occupation measures overlook, yet are incorporated within the more comprehensive theory of gradient Young measures, which is also reviewed herein.",
+    "reached_token_limit": false,
+    "generation_seconds": 7.635261643001286
+  },
+  {
+    "document_key": 35398,
+    "text": "We introduce a direct metric for tripartite quantum correlations within any arbitrary symmetric pure state of $N$ correlated two-level atoms (qubits). By calculating the third-order moments of collective pseudo-spin operators expressed through individual atomic operators, we demonstrate that all bipartite quantum correlation terms between the atoms cancel out, isolating exclusively the tripartite quantum correlations. Since these moments consist solely of such tripartite correlations, they enable the specific extraction and quantification of these correlations across the $N$ atoms. Furthermore, we establish the necessary and sufficient conditions for the existence of tripartite quantum correlations in these multi-atomic systems and outline a proposed experimental method for determining these third-order moments of pseudo-spin operators within the assembly.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.572766462999425
+  },
+  {
+    "document_key": 53280,
+    "text": "Prior research has extensively focused on narrowing the performance disparity between high- and low-resource languages, with typological features from databases like the World Atlas of Language Structures (WALS)—data available even for low-resource languages—being a leading suggestion. However, past studies have detected only marginal gains from incorporating these typological cues. We propose the hypothesis that models trained in a cross-lingual context spontaneously extract typological signals from the data, thereby diminishing the added value of explicitly integrating such features. To test this, we blinded a model to typological information to assess the impact on both cross-lingual sharing and performance. Our architecture employs a cross-lingual design where latent weights, which dictate language sharing, are learned during training. Our results demonstrate that (i) restricting the model's ability to leverage typology significantly degrades performance, and (ii) a control experiment confirms that actively fostering sharing aligned with typology yields modest performance improvements.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.78728503000093
+  },
+  {
+    "document_key": 16570,
+    "text": "This paper examines two visually distinct graphs associated with $C_c(X)$, the ring of all real-valued continuous functions with a countable range defined on a Hausdorff zero-dimensional space $X$: the zero divisor graph $\\Gamma(C_c(X))$ and the comaximal graph $\\Gamma_2^{'}(C_c(X))$. While these graphs share significant similarities regarding connectedness, diameter, girth, and properties like triangulatedness or hypertriangulatedness, key distinctions exist. Specifically, the zero divisor graph of an intermediate ring $A_c(X) \\subseteq C_c(X)$ is complemented if and only if the space of minimal prime ideals of $A_c(X)$ is compact. Consequently, $\\Gamma(C_c(X))$ is complemented precisely when its subgraph $\\Gamma(A_c(X))$ is completable. In contrast, the comaximal graph of $C_c(X)$ is complemented if and only if the comaximal graph of the over-ring $C(X)$ is so, which occurs if and only if $X$ is a $P$-space. For a specific class of spaces—perfectly normal, strongly zero-dimensional spaces that are not $P$-spaces—the two graphs, $\\Gamma(C_c(X))$ and $\\Gamma_2^{'}(C_c(X))$, are demonstrated to be non-isomorphic. Furthermore, by appropriately defining a graph quotient, it is established that for a discrete space $X$, the graphs $\\Gamma(C_c(X))$ (equivalent to $\\Gamma(C(X))$) and $\\Gamma_2^{'}(C_c(X))$ (equivalent to $\\Gamma_2^{'}(C(X))$) are isomorphic if $X$ has a countable cardinality or less. Under the Continuum Hypothesis, the converse of this result also holds true.",
+    "reached_token_limit": false,
+    "generation_seconds": 11.467933931999141
+  },
+  {
+    "document_key": 6364,
+    "text": "This study investigates neutrino signals generated by proton decays catalyzed by GUT monopoles within the Sun. We analyzed three representative proton decay channels—$p \\rightarrow e^+ + (\\rho^0, \\eta, \\omega...) \\rightarrow \\pi^+$, $p \\rightarrow \\mu^+ K^0$, and $p \\rightarrow \\bar{\\nu}_e \\pi^+$—specifically for the Super-Kamiokande experiment. The induced monopole neutrinos originate from the interactions and subsequent decay of the proton's daughter particles. Using Geant4 software, we simulated the propagation of these particles through the dense solar core to determine the neutrino energy spectra. Our results indicate that the $K^0$ can generate a significant flux of monoenergetic 236 MeV $\\nu_\\mu$ neutrinos via the charge exchange reaction $K^0 + p \\rightarrow K^+ + n$ followed by the decay $K^+ \\rightarrow \\mu^+ \\nu_\\mu$ at rest. Leveraging this distinctive signature, the decay mode $p \\rightarrow \\mu^+ K^0$ offers the highest discovery potential for the majority of the parameter space. Furthermore, we provide the Super-Kamiokande sensitivity limits regarding monopole flux for each of the three analyzed proton decay modes.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.371729508002318
+  },
+  {
+    "document_key": 42521,
+    "text": "The sudden ionization of a large molecule can trigger a correlation-driven phenomenon known as charge migration, characterized by rapid shifts in electron density. Detecting this few-femtosecond-to-attosecond redistribution allows for the real-time observation of electron correlations within a molecule; however, experimental proof of this process has been absent until now. We present a time-resolved investigation of charge migration in the biologically significant molecule adenine, following ionization by an attosecond pulse (15–35 eV). Our results demonstrate that generating intact doubly charged adenine through a subsequent, briefly delayed laser-induced ionization event serves as a signature of a charge inflation mechanism driven by many-body excitations. This conclusion is corroborated by first-principles time-dependent simulations. These findings open new avenues for controlling molecular reactivity at the electronic timescale.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.226260832998378
+  },
+  {
+    "document_key": 57144,
+    "text": "When the coupling-constant metamorphosis is implemented on modified extended Hamiltonians, criteria are established ensuring that a transformed high-degree first integral of the new Hamiltonian is derived via the identical algorithm used for the original extended Hamiltonian's first integral. The Post-Winternitz system and the 2D caged anisotropic oscillator serve as illustrative examples.",
+    "reached_token_limit": false,
+    "generation_seconds": 2.3020860469987383
+  },
+  {
+    "document_key": 57745,
+    "text": "The simplicity of supergravity $\\alpha$-attractor inflation models relies on Volkov-Akulov fermions, typically represented as nilpotent superfields. This paper investigates using double-copy methods to build Dirac-Born-Infeld-Volkov-Akulov (DBIVA) theories interacting with supergravity. While color-dual bootstrapping can derive scattering amplitudes for pions and vectors at five-point tree-level order by mass dimension, it necessitates a tr(F³) operator; however, it was recently shown that gauge theories containing this operator demand a tower of higher-derivative operators to maintain color-kinematics duality. The most conservative approach to adjoint-type double-copy for DBVIA coupled to pure Poincare supergravity appears to require UV-completing the associated scattering amplitudes into a class of theories featuring DBVIA-like particles linked to Weyl-Einstein supergravity. Additionally, we highlight an alternative pathway for color-dual gauged pions that enables adjoint double-copy without higher-derivative corrections, though this comes at the expense of scalar exchange symmetry.",
+    "reached_token_limit": false,
+    "generation_seconds": 6.955666204001318
+  },
+  {
+    "document_key": 14874,
+    "text": "Building upon the standalone codes BI-RME and ECLOUD (or PyECLOUD), we are creating a new integrated simulation environment designed to capture the combined interactions between charged particle beams and microwaves within an electron cloud. Potential applications of this tool include investigating microwave signal degradation in telecommunication satellites due to electron clouds; analyzing microwave-based diagnostic techniques in particle accelerators; examining microwave emission generated by the electron cloud under magnetic field conditions; and exploring the suppression of electron-cloud formation in accelerators through the injection of microwaves with specific amplitudes and frequencies. Selected initial simulation results are displayed below.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.80037422100213
+  },
+  {
+    "document_key": 60753,
+    "text": "Our team proposes conducting a comprehensive energy demand response experiment within an office setting. While this initiative offers valuable benefits to the community, gathering training data for a reinforcement learning agent remains expensive and scarce; hence, our research explores how offline training can mitigate these data and implementation costs while accelerating convergence. We introduce two strategies: utilizing pre-trained models to warm-start experiments with simulated tasks and employing a planning model designed to mimic real-world rewards for the agent. Our findings confirm the effectiveness of offline reinforcement learning in optimizing price-setting strategies for energy demand responses.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.39170088299943
+  },
+  {
+    "document_key": 45824,
+    "text": "This paper details the technical specifications and features of a magnetic shield engineered for 20-inch photomultiplier tubes (PMTs) within the low-background OSIRIS facility. The design incorporates an amorphous alloy ribbon distinguished by exceptionally high magnetic permeability, which enables highly efficient attenuation of the Earth's magnetic field while utilizing minimal material volume. Given that the mass of shielding materials significantly impacts the construction of low-background facilities by influencing radioactive background levels, the employment of amorphous alloys offers a cost-effective solution for magnetic screening compared to alternative techniques.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.5990706390002742
+  },
+  {
+    "document_key": 55419,
+    "text": "Prostate cancer (PCa) remains one of the most prevalent and severe malignancies globally, with the Gleason score (GS) system serving as the primary standard for classification and determining appropriate treatment based on severity. Pathologists typically assign a GS score ranging from 6 to 10 by evaluating the architectural arrangement of cancer cells within the prostate. However, existing approaches to the automatic analysis of prostate whole-slide images (WSIs) often reduce this task to a binary classification problem, thereby failing to capture the nuanced distinctions between different Gleason stages. This paper introduces a probabilistic deep learning framework based on ordinal classification capable of estimating the GS directly from prostate WSIs. By reformulating the challenge as an ordinal regression task using a differentiable probabilistic model, the proposed method achieves both enhanced interpretability of the results and superior accuracy compared to traditional deep learning architectures designed for classification or regression.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.651738546999695
+  },
+  {
+    "document_key": 21946,
+    "text": "This work investigates the phase equilibria of a fluid contained within an open capillary slit generated by separating a finite-length wall of height $H$ from a second macroscopic surface by a distance $L$. The system exhibits complex phase behaviors driven by the interplay between two distinct capillary condensation mechanisms: corner filling and meniscus depinning, which vary with the aspect ratio $a=L/H$. In long capillaries where $a<2/\\pi$, type I condensation occurs, characterized by menisci pinned to the upper edges at the slit's ends with a specific edge contact angle. For intermediate lengths where $2/\\pi<a<1$, condensation can be either type I or type II, depending on the contact angle; type II involves menisci overflowing into the reservoir without pinning. Short capillaries with $a>1$ invariably exhibit type II condensation, yet in all regimes, condensation is entirely suppressed by sufficiently large contact angles. We demonstrate an additional continuous phase transition within the condensed liquid-like phase, linked to the depinning of menisci as they curve over the open upper edges of the slit. Finite-size scaling theories are formulated for these transitions and their connecting phase boundaries, aligning with fluctuation theories for wetting and filling transitions. Our predictions are validated using fully microscopic Density Functional Theory, enabling the molecular-level analysis of both condensation types and their suppression.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.876236560001416
+  },
+  {
+    "document_key": 14324,
+    "text": "Despite significant progress achieved by large pre-trained code models across various processing tasks, their broad and smooth integration into developers' daily routines is hindered by high resource demands; specifically, these models require hundreds of megabytes of memory and execute slowly on personal devices, leading to deployment challenges and a severe decline in user experience. This challenge motivated the development of Compressor, an innovative method capable of reducing pre-trained code models into extremely compact versions with virtually no loss in performance. By framing the creation of tiny models as the simplification of the original architecture to find a smaller version that retains similar design principles, Compressor employs a genetic algorithm (GA) strategy to steer this simplification. Drawing from findings that models with greater computational costs generally possess higher power, the GA was designed to maximize the model's Giga floating-point operations (GFLOPs) as an indicator of computational cost, subject to a specific target size constraint. Subsequently, the small model is trained using knowledge distillation, where the large model generates predictions on unlabeled data that serve as the training labels for the compressed model. Evaluations were conducted on two leading pre-trained models, CodeBERT and GraphCodeBERT, focusing on vulnerability prediction and clone detection. The method successfully compressed these models to a 3 MB size, representing a 160-fold reduction from the original. Experimental results demonstrate that the compressed CodeBERT and GraphCodeBERT are 4.31× and 4.15× faster, respectively, during inference compared to their original counterparts. More importantly, ...",
+    "reached_token_limit": false,
+    "generation_seconds": 9.482951147998392
+  },
+  {
+    "document_key": 30870,
+    "text": "The authors propose an unusual double-ray phenomenon involving light resonant scattering from a periodic metasurface designed to generate robust non-specular reflection. This metasurface consists of an array of silicon nanodisks situated on a thin silica-on-metal substrate. Numerical simulations demonstrate that this configuration yields a low-loss, non-specular resonant reflection independent of the incident wave's direction and polarization. Specifically, the study defines the parameters necessary to execute an autocollimation scattering scheme and to observe a non-specular reflected ray situated outside the plane of incidence. Furthermore, it is demonstrated that adjusting the thickness of the dielectric substrate allows for tuning the bandwidth of the non-specular reflection. Finally, the intensity distribution between the specular and non-specular reflected rays can be manipulated by varying either the angle of incidence or the polarization of the incoming wave.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.124756085999252
+  },
+  {
+    "document_key": 48771,
+    "text": "This paper introduces novel differential privacy frameworks specifically designed for scenarios where data products must adhere to both external \\emph{invariants} and \\emph{integer} constraints. Such demands emerge in practical private data curations, exemplified by the public disclosure of the 2020 U.S. Decennial Census, presenting significant hurdles for generating data products that are both provably private and statistically useful. We introduce the concept of \\emph{integer subspace differential privacy} to formally define privacy guarantees when data satisfies both invariant and integer properties, and we further analyze the composition and post-processing characteristics of this approach. To overcome the difficulty of sampling from severely restricted discrete spaces, we develop a pair of unbiased additive mechanisms—the generalized Laplace and generalized Gaussian mechanisms—derived by solving Diophantine equations corresponding to the constraints. These mechanisms achieve high accuracy, with error distributions characterized by sub-exponential and sub-Gaussian tail probabilities, respectively. Implementation involves designing an MCMC algorithm, supported by empirical convergence evaluation through estimated upper bounds on total variation distance via $L$-lag coupling. The proposed framework's effectiveness is validated through applications ranging from a synthetic problem with intersecting invariants and a sensitive contingency table with fixed margins, to the 2010 Census county-level dataset, which requires mandatory preservation of fixed state population totals.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.120217930001672
+  },
+  {
+    "document_key": 7219,
+    "text": "Foundational concepts like animals and furniture are learned young and are crucial for managing, organizing, and sharing our understanding of the world. Categories transcend cultural boundaries, enabling efficient representation of worldly complexity; communities universally agree on their characteristics, indicating a shared mindset. However, current category learning and representation models are usually evaluated using small-scale, artificial experiments involving limited concepts, predominantly featuring participants from specific cultural and socioeconomic backgrounds—often Western English-speaking college students. This study examines whether such models generalize (a) to rich, noisy data reflecting real human environments and (b) across different languages and cultures. We introduce a Bayesian cognitive model capable of jointly learning categories and their structured representations directly from natural language text, allowing for (a) large-scale performance evaluation and (b) application to a wide variety of languages. Our findings demonstrate that significant categories encompassing hundreds of concepts, along with richly structured features, emerge consistently across languages. This research highlights the value of recent advancements in computational modeling and extensive naturalistic datasets for cognitive science.",
+    "reached_token_limit": false,
+    "generation_seconds": 6.208704370001215
+  },
+  {
+    "document_key": 50665,
+    "text": "Within condensed-matter physics, the significant link between electronic Mott insulators and high-temperature superconductors has fueled extensive research. Yet, while both bosonic and fermionic Mott phases have been observed in atomic systems, evidence of a Mott insulator phase formed by bosons in solid-state materials remains elusive. In this work, we identify this missing signature by examining the Bose-Hubbard Hamiltonian through the lens of semiconductor excitons trapped within two-dimensional lattices. We specifically focus on the regime where on-site interactions are comparable to the energy spacing of the lattice-confined states. We demonstrate that Mott phases can be achieved, characterized by sites filled with up to two excitons in a uniform distribution. Furthermore, our approach enables on-demand programming of the confining lattice geometry. This flexibility, augmented by the long-range dipolar interactions inherent to excitons, opens a novel pathway for investigating many-body phases that spontaneously break lattice symmetry.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.731813272999716
+  },
+  {
+    "document_key": 27307,
+    "text": "Using the handbag approach, we explore the exclusive electroproduction of $\\pi^-\\Delta^{++}$, where helicity amplitudes are decomposed into hard partonic subprocesses and generalized parton distributions (GPDs). We establish $p-\\Delta$ transversity GPDs, employing literature values for the helicity non-flip GPDs to generate numerical observable estimates. To achieve this, we apply large-$N_C$ results, linking specific $p-\\Delta$ GPDs to proton-proton counterparts and disregarding all others. Our calculation of twist-2 and twist-3 subprocess amplitudes incorporates quark transverse momenta alongside Sudakov suppressions, leading to predictions for the partial cross sections of $\\gamma^*p\\to \\pi^-\\Delta^{++}$ within the large-$N_C$ limit.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.335986578000302
+  },
+  {
+    "document_key": 39627,
+    "text": "Quantum walks serve as potent instruments for developing quantum search and sampling algorithms based on stationary state constructions. However, the success probabilities of existing methods fall significantly short of unity. While amplitude amplification is typically employed to boost success rates, it introduces a \"souffl\\'e\" problem: success peaks only when the algorithm halts at the precise step count; beyond this point, increasing steps diminishes success chances. This sensitivity makes practical implementation difficult when the optimal number of iterations is uncertain. In this study, we introduce generalized interpolated quantum walks, designed to enhance success probability for search algorithms while circumventing the suddl\\'e issue. Combining these walks with quantum fast-forwarding achieves two main reductions: the number of walk operator calls for search algorithms decreases from $\\Theta((\\varepsilon^{-1})\\sqrt{\\Heg})$ to $\\Theta(\\log(\\varepsilon^{-1})\\sqrt{\\Heg})$, and the required ancilla qubits drop from $\\Theta(\\log(\\varepsilon^{-1})+\\log\\sqrt{\\Heg})$ to $\\Theta(\\log\\log(\\varepsilon^{-1})+\\log\\sqrt{\\Heg})$. Here, $\\varepsilon$ represents precision and $\\Heg$ denotes the classical hitting time. Furthermore, the approach eliminates the souffl\\'e problem and improves success rates overall. Additionally, we demonstrate that generalized interpolated quantum walks can refine the construction of quantum states representing stationary distributions. Finally, we present an application where these walks facilitate the creation of a slowly evolving Markov chain sequence—a necessary condition for preparing adiabatic stationary states.",
+    "reached_token_limit": false,
+    "generation_seconds": 9.993107359001442
+  },
+  {
+    "document_key": 23138,
+    "text": "This work employs the functional renormalization group to investigate a $\\mathcal{N}=1$ supersymmetric gauge theory featuring a quiral superfield coupled to a vector $U(1)$ superfield. Our findings indicate that the nonrenormalization theorem remains valid at first order within the supercovariant derivative expansion. Additionally, we derived the corresponding beta functions and analyzed the system's fixed points under the local potential approximation, while also addressing the choice of regulators.",
+    "reached_token_limit": false,
+    "generation_seconds": 2.967036507001467
+  },
+  {
+    "document_key": 44228,
+    "text": "The lattice size $\\operatorname{ls_\\Delta}(P)$ serves as a crucial invariant for lattice polytopes $P$; although originally defined to address bounds on the degrees of algebraic curves, it was implicitly present in geometric combinatorics prior. For empty lattice polytopes contained in $\\mathbb{R}^3$, we demonstrate that a reduced basis of $\\mathbb{Z}^3$ can compute their lattice size, thereby enabling a rapid algorithm. We further generalize this finding to another category of lattice width one polytopes in three dimensions. However, we also present a counterexample showing that this property fails for arbitrary lattice polytopes of lattice width one in $\\mathbb{R}^3$.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.712498352000694
+  },
+  {
+    "document_key": 57171,
+    "text": "In 2017, Colorado implemented Risk-Limiting Audits (RLAs) statewide, utilizing both ballot-polling and ballot-level comparison methodologies; however, these processes were limited to contests within a single county due to the lack of existing methods for efficiently auditing cross-jurisdictional races that combine these techniques. The existing Colorado audit software, RLATool, requires enhancements to handle contests spanning multiple counties and to improve efficiency for smaller races. This paper addresses those gaps by introducing several strategies: notably straightforward though less efficient techniques, more efficient approaches that merge ballot polling and ballot-level comparisons through stratified sampling, and an alternative method that integrates ballot-level comparison with variable-size batch comparisons without needing stratified samples. The study concludes with specific recommendations and demonstrates the proposed method through examples comparing it to current practices. Additionally, open-source code and interactive Jupyter notebooks are supplied to implement these methods and facilitate further investigation.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.861958870998933
+  },
+  {
+    "document_key": 18765,
+    "text": "Recent advancements in self-supervision have demonstrated the ability to learn feature representations comparable to those achieved through full supervision, offering advantages such as enhanced robustness and improved out-of-detection capabilities for natural images. This study provides an empirical investigation into how self-supervised learning, whether used as a pre-training stage or integrated into adversarial training, influences a model's resilience against $l_2$ and $l_{\\infty}$ adversarial attacks as well as natural corruptions. While self-supervision generally boosts robustness, the specific implementation details are critical. Simply adding self-supervision loss alongside adversarial training improves accuracy for perturbations where $\\epsilon_{test} \\le \\epsilon_{train}$, but performance declines for test perturbations exceeding the training threshold ($\\epsilon_{test} \\ge \\epsilon_{train}$). Notably, increasing the weight of the self-supervision loss exacerbates this accuracy drop, thereby undermining robustness. We identify that integrating self-supervised loss to simultaneously optimize network parameters and generate adversarial examples—effectively creating an ensemble adversarial training approach—yields the most significant robustness improvements. Furthermore, although self-supervised pre-training offers an advantage over random initialization in facilitating adversarial training, incorporating self-supervision directly into the adversarial training process itself provides no measurable benefit to model robustness or accuracy.",
+    "reached_token_limit": false,
+    "generation_seconds": 8.586677860999771
+  },
+  {
+    "document_key": 57616,
+    "text": "This note follows up on Shu-Xue-Yao's work on enhanced groups and their associated dualities in type $A$ \\cite{BYY}. We extend the investigation to the enhanced dualities governing classical groups of type $B$, $C$, and $D$. To achieve this, we begin by presenting an enhanced Brauer algebra. Leveraging Proposition \\ref{B dual}, we readily derive restricted and Levi dualities, which naturally lead to an understanding of parabolic duality. Additionally, \\S\\ref{3} provides explicit calculations to illustrate a specific instance.",
+    "reached_token_limit": false,
+    "generation_seconds": 3.6460841650005023
+  },
+  {
+    "document_key": 50656,
+    "text": "\"Bayesian optimization typically requires inner optimization over a data-acquisition criterion that is often non-convex, highly multi-modal, non-differentiable, and potentially resistant to local numerical solvers. Under these conditions, replacing continuous searches with discrete searches over randomly selected points is standard practice. This study proposes generating candidates via Delaunay triangulation of the current experimental design, termed 'tricands.' We describe the construction of these tricands and present empirical evidence, based on both synthetic and real-world benchmark simulations, demonstrating their superiority over both numerically optimized acquisitions and random candidate approaches, while also proving their suitability for hybrid strategies.\"",
+    "reached_token_limit": false,
+    "generation_seconds": 3.914443764999305
+  },
+  {
+    "document_key": 53082,
+    "text": "Recent advancements in quantum information science and technology have made quantum control techniques for three-level systems a critical research area. This paper presents numerical simulations based on realistic experimental parameters to evaluate quantum process tomography within both STIRAP (stimulated Raman adiabatic passage) and saSTIRAP (superadiabatic STIRAP) frameworks. We determine a fitting basis in the operator space comprising the identity operator and the eight Gell-Mann operators, using these to compute the corresponding 81-element ($9\\times 9$) process matrices. Furthermore, we analyze these findings under ideal decoherence-free conditions as well as in scenarios that account for experimentally relevant decoherence effects.",
+    "reached_token_limit": false,
+    "generation_seconds": 4.283183511997777
+  },
+  {
+    "document_key": 15662,
+    "text": "This document summarizes the current ATLAS experiment findings regarding top-quark pair production accompanied by a photon, utilizing proton-proton collision data from the LHC at a centre-of-mass energy of 13 TeV. The summary covers measurements of both inclusive and differential cross-sections for single-lepton and dilepton final states within a fiducial volume aligned with the detector's acceptance.",
+    "reached_token_limit": false,
+    "generation_seconds": 2.4644180670002243
+  },
+  {
+    "document_key": 53027,
+    "text": "We have identified a novel cosmological signal known as the Doppler-boosted Cosmic Infrared Background (DB-CIB). This phenomenon results from the peculiar motion of galaxies that emit the thermal dust comprising the cosmic infrared background. The DB-CIB serves as an independent probe of the cosmic velocity field, much like the established kinematic Sunyaev-Zel'dovich (kSZ) effect. However, unlike kSZ, the DB-CIB avoids the 'kSZ optical depth degeneracy,' rendering it resilient to the complicated astrophysics associated with galaxy formation. Our forecasts indicate that the DB-CIB signal could be detected through the cross-correlation of data from CCAT-Prime and DESI-like experiments. Furthermore, we demonstrate that unaccounted for DB-CIB acts as a new CMB foreground capable of introducing biases into future kSZ cross-correlation analyses.",
+    "reached_token_limit": false,
+    "generation_seconds": 5.4659079640005075
+  },
+  {
+    "document_key": 36390,
+    "text": "The Multi-agent Markov Decision Process (MMDP) serves as a powerful framework for modeling sequential decision-making in cooperative multi-agent settings, giving rise to various centralized and decentralized planning algorithms. Yet, these approaches often face challenges regarding efficiency and scalability due to dynamically shifting environments and the exponential growth of state and joint action spaces. Recent algorithms like the centralized FV-MCTS-MP and the decentralized *Alternate maximization with Behavioural Cloning* (ABC) demonstrate strong performance but struggle to adapt to dynamic conditions and agent communication gaps, respectively. To address these limitations, we propose SiCLOP, a simulation-based online planning algorithm designed for cooperative multi-agent environments. SiCLOP combines Monte Carlo Tree Search (MCTS) with Coordination Graphs (CG) and Graph Neural Networks (GCN) to learn cooperation and deliver real-time solutions, while enhancing scalability via intelligent action space pruning. Uniquely, unlike its predecessors, SiCLOP incorporates transfer learning, allowing agents to generalize across different environments. We further analyze the algorithm's convergence properties within multi-agent contexts, and our comprehensive empirical results demonstrate that SiCLOP significantly surpasses existing state-of-the-art online planning methods.",
+    "reached_token_limit": false,
+    "generation_seconds": 7.308153201000096
+  },
+  {
+    "document_key": 60425,
+    "text": "We introduce the 1–100 GeV spectral energy distributions (SEDs) of a newly identified population of 148 high-synchrotron-peaked blazars (HSPs) within the 1BIGB catalog, recently uncovered by Fermi-LAT. The majority of these 1BIGB sources are absent from earlier Fermi-LAT catalogs, marking their first presentation of gamma-ray spectral characteristics and significantly expanding the known blazar population in this regime. Given that the sample was initially selected based on excess signals in the 0.3–500 GeV range, these objects are considered strong TeV blazar candidates, potentially accessible to the upcoming very-high-energy (VHE) telescope, CTA. Our flux estimates utilize PASS8 data and integrate over more than nine years of Fermi-LAT observations. We additionally review full broadband fits across the 0.3–500 GeV range originally presented in the 1BIGB paper, updating power-law parameters with the latest available dataset. The relevance of these sources for VHE population studies involving current and future instruments is evaluated. Specifically, we approximate gamma-ray SEDs to the highest energies for a selected subsample of 1BIGB sources, applying appropriate corrections for extragalactic background light absorption, and compare these extrapolations against published CTA sensitivity curves to estimate detectability. Finally, two specific sources from the sample—1BIGB J224910.6-130002 and 1BIGB J194356.2+211821—are examined in detail. All gamma-ray SEDs, presented here for the first time, are made publicly accessible through the Brazilian Science Data Center (BSDC), hosted by CBPF in Rio de Janeiro.",
+    "reached_token_limit": false,
+    "generation_seconds": 11.068000612001924
+  },
+  {
+    "document_key": 17144,
+    "text": "\"End User Analysis refers to the process of deriving physics results from both simulated and reconstructed experimental data. This report compiles the work of the Computational Frontier topical group for Snowmass 2021 on this subject. High-energy physics experiments generate systems that handle shared calibration, reconstruction, and simulation tasks, producing common data sets which are subsequently reduced to targeted analysis samples—often filtered by trigger selections or data objects—to serve specific physics goals. After further analysis, researchers generate final physics findings. Community dialogue led to a classification of end-user analysis initiatives into five domains: Analysis Ecosystems, Analysis Models, Dataset Bookkeeping and Formats, Collaborative Software, and Training. Consequently, we outline findings and recommendations concerning how these critical areas influence end-user analysis.\"",
+    "reached_token_limit": false,
+    "generation_seconds": 4.6653610359971935
+  },
+  {
+    "document_key": 23393,
+    "text": "We demonstrate that for a smooth projective family of varieties with a good minimal model, the variation establishes a lower bound for the Kodaira dimension of the base, provided the base has dimension five or less and a non-negative Kodaira dimension. Consequently, we offer a positive resolution to the Kebekus-Kovacs conjecture for base spaces where the dimension is five or lower.",
+    "reached_token_limit": false,
+    "generation_seconds": 2.4270499140002357
+  }
+]

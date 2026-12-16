@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "method": "KGW LeftHash (one previous token)",
+  "detector": "Unique bigrams; score paraphrase only",
+  "candidate_set": "One key for each tested abstract",
+  "source_texts_sha256": "1c955a75d76665767ba3d3bddfca6d18213de22f8ff2ba665b82b1773d31ad16",
+  "base_config": "data/t_ws/config_qwen.json",
+  "keys_file": "data/keys.json",
+  "model": "Qwen/Qwen3.5-9B",
+  "paraphrasing": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "generation_seed": 20260920,
+    "max_new_tokens_ratio_watermark": 1.5,
+    "temperature_watermark": 1.0,
+    "top_k_watermark": 0,
+    "top_p_watermark": 1.0
+  },
+  "sts_model": "sentence-transformers/all-mpnet-base-v2",
+  "conditions": [
+    {
+      "gamma": 0.25,
+      "delta": 2
+    },
+    {
+      "gamma": 0.25,
+      "delta": 4
+    },
+    {
+      "gamma": 0.25,
+      "delta": 6
+    },
+    {
+      "gamma": 0.5,
+      "delta": 2
+    },
+    {
+      "gamma": 0.5,
+      "delta": 4
+    },
+    {
+      "gamma": 0.5,
+      "delta": 6
+    }
+  ],
+  "documents": [
+    {
+      "source_index": 0,
+      "arxiv_id": "2101.10855",
+      "document_key": 23059
+    },
+    {
+      "source_index": 1,
+      "arxiv_id": "2109.01416",
+      "document_key": 4098
+    },
+    {
+      "source_index": 2,
+      "arxiv_id": "2107.10883",
+      "document_key": 28193
+    },
+    {
+      "source_index": 3,
+      "arxiv_id": "2104.08397",
+      "document_key": 36284
+    },
+    {
+      "source_index": 4,
+      "arxiv_id": "2109.11516",
+      "document_key": 29732
+    },
+    {
+      "source_index": 5,
+      "arxiv_id": "2107.11882",
+      "document_key": 37408
+    },
+    {
+      "source_index": 6,
+      "arxiv_id": "2211.00841",
+      "document_key": 22510
+    },
+    {
+      "source_index": 7,
+      "arxiv_id": "2202.04328",
+      "document_key": 16871
+    },
+    {
+      "source_index": 8,
+      "arxiv_id": "2206.14531",
+      "document_key": 33584
+    },
+    {
+      "source_index": 9,
+      "arxiv_id": "2105.01228",
+      "document_key": 25334
+    },
+    {
+      "source_index": 10,
+      "arxiv_id": "2112.05265",
+      "document_key": 25718
+    },
+    {
+      "source_index": 11,
+      "arxiv_id": "1402.1597",
+      "document_key": 40342
+    },
+    {
+      "source_index": 12,
+      "arxiv_id": "1609.04994",
+      "document_key": 2681
+    },
+    {
+      "source_index": 13,
+      "arxiv_id": "2211.05999",
+      "document_key": 52107
+    },
+    {
+      "source_index": 14,
+      "arxiv_id": "2106.11535",
+      "document_key": 27429
+    },
+    {
+      "source_index": 15,
+      "arxiv_id": "2207.08971",
+      "document_key": 43164
+    },
+    {
+      "source_index": 16,
+      "arxiv_id": "2203.00074",
+      "document_key": 1551
+    },
+    {
+      "source_index": 17,
+      "arxiv_id": "1410.8014",
+      "document_key": 62742
+    },
+    {
+      "source_index": 18,
+      "arxiv_id": "2109.10291",
+      "document_key": 6715
+    },
+    {
+      "source_index": 19,
+      "arxiv_id": "2101.02739",
+      "document_key": 42
+    },
+    {
+      "source_index": 20,
+      "arxiv_id": "2003.12611",
+      "document_key": 17289
+    },
+    {
+      "source_index": 21,
+      "arxiv_id": "2204.09929",
+      "document_key": 61778
+    },
+    {
+      "source_index": 22,
+      "arxiv_id": "2103.17185",
+      "document_key": 63280
+    },
+    {
+      "source_index": 23,
+      "arxiv_id": "2103.14619",
+      "document_key": 51921
+    },
+    {
+      "source_index": 24,
+      "arxiv_id": "2205.09442",
+      "document_key": 31560
+    },
+    {
+      "source_index": 25,
+      "arxiv_id": "2202.08112",
+      "document_key": 47439
+    },
+    {
+      "source_index": 26,
+      "arxiv_id": "2202.09891",
+      "document_key": 35828
+    },
+    {
+      "source_index": 27,
+      "arxiv_id": "2204.10997",
+      "document_key": 599
+    },
+    {
+      "source_index": 28,
+      "arxiv_id": "2209.05519",
+      "document_key": 60123
+    },
+    {
+      "source_index": 29,
+      "arxiv_id": "2206.07172",
+      "document_key": 53459
+    },
+    {
+      "source_index": 30,
+      "arxiv_id": "2105.11021",
+      "document_key": 58900
+    },
+    {
+      "source_index": 31,
+      "arxiv_id": "2207.14094",
+      "document_key": 20682
+    },
+    {
+      "source_index": 32,
+      "arxiv_id": "1806.07161",
+      "document_key": 37197
+    },
+    {
+      "source_index": 33,
+      "arxiv_id": "2101.08483",
+      "document_key": 28030
+    },
+    {
+      "source_index": 34,
+      "arxiv_id": "2109.04686",
+      "document_key": 15077
+    },
+    {
+      "source_index": 35,
+      "arxiv_id": "2105.11506",
+      "document_key": 15581
+    },
+    {
+      "source_index": 36,
+      "arxiv_id": "2210.14620",
+      "document_key": 34293
+    },
+    {
+      "source_index": 37,
+      "arxiv_id": "2212.04279",
+      "document_key": 33683
+    },
+    {
+      "source_index": 38,
+      "arxiv_id": "2002.09029",
+      "document_key": 23533
+    },
+    {
+      "source_index": 39,
+      "arxiv_id": "2210.06584",
+      "document_key": 28982
+    },
+    {
+      "source_index": 40,
+      "arxiv_id": "2202.05383",
+      "document_key": 62768
+    },
+    {
+      "source_index": 41,
+      "arxiv_id": "2210.04368",
+      "document_key": 15863
+    },
+    {
+      "source_index": 42,
+      "arxiv_id": "2204.08943",
+      "document_key": 2180
+    },
+    {
+      "source_index": 43,
+      "arxiv_id": "2106.16007",
+      "document_key": 36763
+    },
+    {
+      "source_index": 44,
+      "arxiv_id": "2209.09561",
+      "document_key": 24522
+    },
+    {
+      "source_index": 45,
+      "arxiv_id": "2001.10469",
+      "document_key": 46972
+    },
+    {
+      "source_index": 46,
+      "arxiv_id": "2209.02213",
+      "document_key": 45063
+    },
+    {
+      "source_index": 47,
+      "arxiv_id": "2110.14675",
+      "document_key": 23164
+    },
+    {
+      "source_index": 48,
+      "arxiv_id": "2104.09469",
+      "document_key": 39386
+    },
+    {
+      "source_index": 49,
+      "arxiv_id": "1111.0521",
+      "document_key": 22408
+    },
+    {
+      "source_index": 50,
+      "arxiv_id": "2212.06628",
+      "document_key": 36556
+    },
+    {
+      "source_index": 51,
+      "arxiv_id": "0903.1429",
+      "document_key": 37690
+    },
+    {
+      "source_index": 52,
+      "arxiv_id": "2104.10881",
+      "document_key": 49932
+    },
+    {
+      "source_index": 53,
+      "arxiv_id": "2106.07466",
+      "document_key": 12844
+    },
+    {
+      "source_index": 54,
+      "arxiv_id": "2201.13219",
+      "document_key": 15639
+    },
+    {
+      "source_index": 55,
+      "arxiv_id": "2109.11071",
+      "document_key": 51683
+    },
+    {
+      "source_index": 56,
+      "arxiv_id": "2111.15078",
+      "document_key": 55092
+    },
+    {
+      "source_index": 57,
+      "arxiv_id": "2011.09817",
+      "document_key": 47786
+    },
+    {
+      "source_index": 58,
+      "arxiv_id": "2208.05212",
+      "document_key": 59963
+    },
+    {
+      "source_index": 59,
+      "arxiv_id": "2012.08376",
+      "document_key": 61312
+    },
+    {
+      "source_index": 60,
+      "arxiv_id": "2102.10570",
+      "document_key": 2313
+    },
+    {
+      "source_index": 61,
+      "arxiv_id": "2103.13734",
+      "document_key": 8225
+    },
+    {
+      "source_index": 62,
+      "arxiv_id": "2102.01687",
+      "document_key": 21885
+    },
+    {
+      "source_index": 63,
+      "arxiv_id": "2009.04417",
+      "document_key": 6420
+    },
+    {
+      "source_index": 64,
+      "arxiv_id": "2110.09735",
+      "document_key": 23779
+    },
+    {
+      "source_index": 65,
+      "arxiv_id": "2102.00297",
+      "document_key": 37903
+    },
+    {
+      "source_index": 66,
+      "arxiv_id": "2207.07924",
+      "document_key": 25139
+    },
+    {
+      "source_index": 67,
+      "arxiv_id": "2207.13570",
+      "document_key": 33313
+    },
+    {
+      "source_index": 68,
+      "arxiv_id": "2004.03358",
+      "document_key": 35398
+    },
+    {
+      "source_index": 69,
+      "arxiv_id": "2101.11888",
+      "document_key": 53280
+    },
+    {
+      "source_index": 70,
+      "arxiv_id": "2206.05471",
+      "document_key": 16570
+    },
+    {
+      "source_index": 71,
+      "arxiv_id": "2201.02386",
+      "document_key": 6364
+    },
+    {
+      "source_index": 72,
+      "arxiv_id": "2101.05753",
+      "document_key": 42521
+    },
+    {
+      "source_index": 73,
+      "arxiv_id": "1509.07288",
+      "document_key": 57144
+    },
+    {
+      "source_index": 74,
+      "arxiv_id": "2211.04441",
+      "document_key": 57745
+    },
+    {
+      "source_index": 75,
+      "arxiv_id": "1310.0212",
+      "document_key": 14874
+    },
+    {
+      "source_index": 76,
+      "arxiv_id": "2108.06594",
+      "document_key": 60753
+    },
+    {
+      "source_index": 77,
+      "arxiv_id": "2212.02562",
+      "document_key": 45824
+    },
+    {
+      "source_index": 78,
+      "arxiv_id": "2103.03188",
+      "document_key": 55419
+    },
+    {
+      "source_index": 79,
+      "arxiv_id": "2109.04079",
+      "document_key": 21946
+    },
+    {
+      "source_index": 80,
+      "arxiv_id": "2208.07120",
+      "document_key": 14324
+    },
+    {
+      "source_index": 81,
+      "arxiv_id": "2103.01010",
+      "document_key": 30870
+    },
+    {
+      "source_index": 82,
+      "arxiv_id": "2212.00936",
+      "document_key": 48771
+    },
+    {
+      "source_index": 83,
+      "arxiv_id": "1902.08830",
+      "document_key": 7219
+    },
+    {
+      "source_index": 84,
+      "arxiv_id": "2102.11637",
+      "document_key": 50665
+    },
+    {
+      "source_index": 85,
+      "arxiv_id": "2211.09474",
+      "document_key": 27307
+    },
+    {
+      "source_index": 86,
+      "arxiv_id": "2209.04162",
+      "document_key": 39627
+    },
+    {
+      "source_index": 87,
+      "arxiv_id": "2211.11864",
+      "document_key": 23138
+    },
+    {
+      "source_index": 88,
+      "arxiv_id": "2207.13124",
+      "document_key": 44228
+    },
+    {
+      "source_index": 89,
+      "arxiv_id": "1803.00698",
+      "document_key": 57171
+    },
+    {
+      "source_index": 90,
+      "arxiv_id": "2112.04367",
+      "document_key": 18765
+    },
+    {
+      "source_index": 91,
+      "arxiv_id": "2111.08287",
+      "document_key": 57616
+    },
+    {
+      "source_index": 92,
+      "arxiv_id": "2112.07457",
+      "document_key": 50656
+    },
+    {
+      "source_index": 93,
+      "arxiv_id": "2111.12044",
+      "document_key": 53082
+    },
+    {
+      "source_index": 94,
+      "arxiv_id": "1901.03359",
+      "document_key": 15662
+    },
+    {
+      "source_index": 95,
+      "arxiv_id": "2204.05299",
+      "document_key": 53027
+    },
+    {
+      "source_index": 96,
+      "arxiv_id": "2110.08480",
+      "document_key": 36390
+    },
+    {
+      "source_index": 97,
+      "arxiv_id": "1804.08801",
+      "document_key": 60425
+    },
+    {
+      "source_index": 98,
+      "arxiv_id": "2209.14984",
+      "document_key": 17144
+    },
+    {
+      "source_index": 99,
+      "arxiv_id": "1809.05616",
+      "document_key": 23393
+    }
+  ],
+  "kgw_hash_keys": [
+    6577019087990216290,
+    9128178162435843073,
+    219575040222652211,
+    12021903375592626958,
+    8115887875280166220,
+    4363974590176887345,
+    14050888930144066348,
+    11553122329061523802,
+    10729656470650967178,
+    857518842610507381,
+    13474475036570441440,
+    6378294445350800270,
+    1776205335892787730,
+    13824829245615162307,
+    11761506241535344437,
+    3798487353068132335,
+    17632019908242169633,
+    14806696027143782345,
+    15192491908391088717,
+    6024971307427388213,
+    16363124210606505840,
+    7787081704373325689,
+    14812498861050962153,
+    1504785111649354389,
+    1197490700546081057,
+    17945272605500287972,
+    6648297103462876230,
+    3277659465676078342,
+    959605681517283461,
+    5161005501342918089,
+    6777137121141449966,
+    7827338906456151126,
+    12230936311620274867,
+    1841563065168852215,
+    12853674150985485803,
+    3851041800743763691,
+    5644021458246935695,
+    5109623650098016215,
+    14886539213872968065,
+    8058803038513253903,
+    18078200356490438216,
+    7090155274530187561,
+    6220390379711612750,
+    8746861715295168874,
+    17540460118504319843,
+    10066710836821666620,
+    3882983794026307180,
+    8975244394097360393,
+    14114391943827549442,
+    13723587048945831593,
+    14679546946228313912,
+    4772874219346742149,
+    17342448001355511275,
+    12011171864691908460,
+    5944957278324722754,
+    17608754222544296056,
+    11918853847635325969,
+    8081078459685093320,
+    2508138343632782600,
+    14671400663401337276,
+    6718400532430247143,
+    3643397123002316794,
+    5189444615042125810,
+    12184289542988847020,
+    6942353715237015753,
+    8761496570295742028,
+    9852440338766219622,
+    17005542099747250028,
+    2847889224279820113,
+    8107125449363838882,
+    3775530316320266938,
+    5954888144415446207,
+    18028785316327303593,
+    14102576180171897517,
+    10394401579394649749,
+    17565011569238380629,
+    15102280121906231293,
+    722445414514368452,
+    18309713915165484240,
+    18089001479394691973,
+    10776286389618803347,
+    8359161334855734876,
+    16770611387171434248,
+    2568815803868881431,
+    11192925015989697212,
+    9452380626674965563,
+    9603337029494820060,
+    18243311044058245132,
+    11095423538952643341,
+    16077889591144750546,
+    11565271236751736981,
+    2402633087469782473,
+    1231587632132069653,
+    18391721449378385651,
+    12379108195571448476,
+    14492724585945658656,
+    12342421165720760288,
+    15747691376445281012,
+    14877432632123843744,
+    1176732527412507308
+  ],
+  "prompt": {
+    "system": "Paraphrase the user provided text while preserving semantic similarity. Do not include any other sentences in the response, such as explanations of the paraphrasing. Do not summarize.",
+    "assistant_prefix": "Here is a paraphrased version of the text while preserving the semantic similarity:\n\n"
+  },
+  "versions": {
+    "torch": "2.7.1",
+    "transformers": "5.17.0",
+    "sentence-transformers": "6.0.1"
+  },
+  "rng_backend": "cuda",
+  "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "vocab_size": 248320
+}
