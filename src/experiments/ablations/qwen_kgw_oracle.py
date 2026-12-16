@@ -62,51 +62,24 @@ def load_inputs(n_samples):
 
 
 def complete_generation(path, records, texts, keys, hash_keys, tokenizer, model, config, gamma, delta):
-    import torch
-    from transformers import set_seed
     from tqdm.auto import tqdm
 
-    from src.util.kgw import KGWLogitsProcessor
-    from src.util.watermark import PRE_PARAPHRASED, PROMPT, paraphrase_max_new_tokens
+    from src.util.kgw import paraphrase_kgw
 
-    with torch.inference_mode():
-        for index in tqdm(range(len(records), len(texts)), desc=f"KGW {gamma:g}/{delta}"):
-            start = perf_counter()
-            text = texts[index]
-            prompt = tokenizer.apply_chat_template(
-                [{"role": "system", "content": PROMPT}, {"role": "user", "content": text}],
-                tokenize=False,
-                add_generation_prompt=True,
-                **config["chat_template_kwargs"],
-            ) + PRE_PARAPHRASED
-            max_tokens = paraphrase_max_new_tokens(text, prompt, tokenizer, config)
-            inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to("cuda")
-            processor = KGWLogitsProcessor(
-                model.config.get_text_config().vocab_size, "cuda", hash_keys[index], gamma, delta
-            )
-            set_seed(config["generation_seed"] + index)
-            output = model.generate(
-                **inputs,
-                do_sample=True,
-                temperature=config["temperature_watermark"],
-                top_p=config["top_p_watermark"],
-                top_k=config["top_k_watermark"],
-                num_beams=1,
-                repetition_penalty=1.0,
-                pad_token_id=tokenizer.eos_token_id,
-                max_new_tokens=max_tokens,
-                logits_processor=[processor],
-            )
-            continuation = output[0, inputs.input_ids.shape[1]:].tolist()
-            paraphrase = tokenizer.decode(continuation, skip_special_tokens=True).strip()
-            records.append({
-                "document_key": keys[index],
-                "text": paraphrase,
-                "reached_token_limit": len(continuation) == max_tokens,
-                "generation_seconds": perf_counter() - start,
-            })
-            if len(records) % 10 == 0 or len(records) == len(texts):
-                write_path_file_atomic(path.parts, "generation.json", records)
+    for index in tqdm(range(len(records), len(texts)), desc=f"KGW {gamma:g}/{delta}"):
+        start = perf_counter()
+        paraphrase, reached_limit = paraphrase_kgw(
+            texts[index], tokenizer, model, config, hash_keys[index], gamma, delta,
+            config["generation_seed"] + index,
+        )
+        records.append({
+            "document_key": keys[index],
+            "text": paraphrase,
+            "reached_token_limit": reached_limit,
+            "generation_seconds": perf_counter() - start,
+        })
+        if len(records) % 10 == 0 or len(records) == len(texts):
+            write_path_file_atomic(path.parts, "generation.json", records)
 
 
 def attribution_metrics(counts, total, gamma, valid=True):

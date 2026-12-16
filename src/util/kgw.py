@@ -4,7 +4,13 @@ import hashlib
 from itertools import groupby
 
 import torch
-from transformers import LogitsProcessor
+from transformers import (
+    LogitsProcessor,
+    TemperatureLogitsWarper,
+    TopKLogitsWarper,
+    TopPLogitsWarper,
+    set_seed,
+)
 
 
 def document_hash_key(document_key):
@@ -37,6 +43,61 @@ class KGWLogitsProcessor(LogitsProcessor):
             )
             biased_scores[row, green] += self.delta
         return biased_scores
+
+
+@torch.inference_mode()
+def paraphrase_kgw(
+    text, tokenizer, model, config, hash_key, gamma, delta, seed, *,
+    filter_before_watermark=False,
+):
+    """Generate one paraphrase with the SourceTag prompt and length policy."""
+    from src.util.watermark import PRE_PARAPHRASED, PROMPT, paraphrase_max_new_tokens
+
+    prompt = tokenizer.apply_chat_template(
+        [{"role": "system", "content": PROMPT}, {"role": "user", "content": text}],
+        tokenize=False,
+        add_generation_prompt=True,
+        **config.get("chat_template_kwargs", {}),
+    ) + PRE_PARAPHRASED
+    max_tokens = paraphrase_max_new_tokens(text, prompt, tokenizer, config)
+    inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
+
+    temperature = config["temperature_watermark"]
+    top_k = config["top_k_watermark"]
+    top_p = config["top_p_watermark"]
+    processors = []
+    if filter_before_watermark:
+        # Waterfall scales logits, then filters top-k/top-p, then adds its bias.
+        if temperature != 1.0:
+            processors.append(TemperatureLogitsWarper(float(temperature)))
+        if top_k:
+            processors.append(TopKLogitsWarper(top_k))
+        if top_p < 1.0:
+            processors.append(TopPLogitsWarper(top_p))
+        # Disable the native sampling filters so they are not applied a second time.
+        temperature, top_k, top_p = 1.0, 0, 1.0
+    processors.append(KGWLogitsProcessor(
+        model.config.get_text_config().vocab_size, model.device, hash_key, gamma, delta
+    ))
+
+    set_seed(seed)
+    output = model.generate(
+        **inputs,
+        do_sample=True,
+        temperature=temperature,
+        top_k=top_k,
+        top_p=top_p,
+        num_beams=1,
+        num_return_sequences=1,
+        repetition_penalty=1.0,
+        use_cache=True,
+        pad_token_id=tokenizer.eos_token_id,
+        max_new_tokens=max_tokens,
+        logits_processor=processors,
+    )
+    continuation = output[0, inputs.input_ids.shape[1]:].tolist()
+    paraphrase = tokenizer.decode(continuation, skip_special_tokens=True).strip()
+    return paraphrase, len(continuation) == max_tokens
 
 
 def count_green_bigrams(text_tokens, hash_keys, vocab_size, gamma, device):
