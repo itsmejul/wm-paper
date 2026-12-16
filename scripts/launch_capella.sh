@@ -58,6 +58,11 @@ mkdir -p "${LOG_DIR}" "${PROJECT_DIR}/.cache/huggingface" "${PROJECT_DIR}/.cache
 export PYTHONPATH="${PROJECT_DIR}"
 export PYTHONUNBUFFERED=1
 export TOKENIZERS_PARALLELISM=false
+# Keep the user's Hub login available even though each project has its own cache.
+shared_hf_token="${XDG_CACHE_HOME:-${HOME}/.cache}/huggingface/token"
+if [[ -z "${HF_TOKEN_PATH:-}" && -r "${shared_hf_token}" ]]; then
+    export HF_TOKEN_PATH="${shared_hf_token}"
+fi
 export HF_HOME="${PROJECT_DIR}/.cache/huggingface"
 export TORCH_HOME="${PROJECT_DIR}/.cache/torch"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
