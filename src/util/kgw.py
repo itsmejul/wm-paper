@@ -100,7 +100,7 @@ def paraphrase_kgw(
     return paraphrase, len(continuation) == max_tokens
 
 
-def count_green_bigrams(text_tokens, hash_keys, vocab_size, gamma, device):
+def count_green_bigrams(text_tokens, hash_keys, vocab_size, gamma, device, *, cache=None):
     """Return green counts (texts × keys) and unique bigram totals per text.
 
     Only the supplied text is scored. Each distinct bigram in a text gets one
@@ -115,10 +115,10 @@ def count_green_bigrams(text_tokens, hash_keys, vocab_size, gamma, device):
         doc_ids.extend([doc_id] * len(pairs))
         pair_ids.extend(pair_index[pair] for pair in pairs)
 
-    counts = torch.zeros((len(hash_keys), len(text_tokens)), dtype=torch.int32, device=device)
     totals = [len(pairs) for pairs in bigrams]
     if not unique_bigrams:
-        return counts.T.cpu().numpy(), totals
+        return torch.zeros((len(text_tokens), len(hash_keys)), dtype=torch.int32).numpy(), totals
+    del bigrams, pair_index
 
     doc_ids = torch.tensor(doc_ids, dtype=torch.long, device=device)
     pair_ids = torch.tensor(pair_ids, dtype=torch.long, device=device)
@@ -134,10 +134,30 @@ def count_green_bigrams(text_tokens, hash_keys, vocab_size, gamma, device):
     green_size = int(vocab_size * gamma)
     green_mask = torch.zeros(vocab_size, dtype=torch.bool, device=device)
     hits = torch.empty(len(unique_bigrams), dtype=torch.bool, device=device)
-    for index, hash_key in enumerate(hash_keys):
-        for previous_token, span in contexts:
-            green = _green_ids(previous_token, hash_key, vocab_size, green_size, rng)
-            green_mask.zero_().scatter_(0, green, True)
-            hits[span] = green_mask[targets[span]]
-        counts[index].scatter_add_(0, doc_ids, hits[pair_ids].to(torch.int32))
-    return counts.T.cpu().numpy(), totals
+    import numpy as np
+    counts = np.empty((len(hash_keys), len(text_tokens)), dtype=np.int32)
+    if cache:
+        cache.mkdir(parents=True, exist_ok=True)
+    for start in range(0, len(hash_keys), 50):
+        block = counts[start:start + 50]
+        path = cache / f"{start}.npy" if cache else None
+        if path and path.is_file():
+            saved = np.load(path, allow_pickle=False)
+            if saved.shape != block.shape or saved.dtype != block.dtype:
+                raise ValueError(f"Invalid verification checkpoint {path}")
+            block[:] = saved
+            continue
+        scores = torch.zeros(block.shape, dtype=torch.int32, device=device)
+        for index, hash_key in enumerate(hash_keys[start:start + 50]):
+            for previous_token, span in contexts:
+                green = _green_ids(previous_token, hash_key, vocab_size, green_size, rng)
+                green_mask.zero_().scatter_(0, green, True)
+                hits[span] = green_mask[targets[span]]
+            scores[index].scatter_add_(0, doc_ids, hits[pair_ids].to(torch.int32))
+        block[:] = scores.cpu().numpy()
+        if path:
+            tmp = path.with_suffix(".tmp.npy")
+            np.save(tmp, block)
+            tmp.replace(path)
+            print(f"Verified {start + len(block)}/{len(hash_keys)} keys", flush=True)
+    return counts.T, totals

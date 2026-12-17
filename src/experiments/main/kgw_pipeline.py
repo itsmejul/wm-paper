@@ -3,17 +3,19 @@
 import argparse
 import csv
 import os
+import shutil
 from functools import partial
 from importlib.metadata import version
 from itertools import product
 from time import perf_counter
 
-from src.data_creation.create_kgw_corpus import DELTA, GAMMA, N_SAMPLES, OUTPUT_ROOT
+from src.data_creation.create_kgw_corpus import DELTA, GAMMA, N_SAMPLES, OUTPUT_ROOT, shards, shard_indices
 from src.experiments.main.qwen_pipeline import (
-    format_chat, guard_manifest, instruction, run_lock, saved_epochs,
+    eval_indices, format_chat, guard_manifest, instruction, run_lock, saved_epochs,
 )
 from src.util.causal_lm_data import prefix_prompts
-from src.util.experiment_profile import PROMPT_TYPES, SAMPLE_TYPES, ExperimentProfile
+from src.util.experiment_profile import PROMPT_TYPES, SAMPLE_TYPES, QWEN_SIZES, ExperimentProfile
+from src.util.kgw_diagnostics import GenerationDiagnostics
 from src.util.filereader import (
     HELDOUT_END, HELDOUT_START, REPO_ROOT, load_jsonl_dataset, write_path_file_atomic,
 )
@@ -48,14 +50,30 @@ def load_corpus(profile, split, expected_indices, keys):
     return manifest, dict(zip(expected_indices, texts, strict=True))
 
 
-def select_training_inputs(profile, n_samples):
+def select_training_inputs(profile, n_samples, sharded=False):
     watermark_config = profile.watermark_config
     keys = read(REPO_ROOT / watermark_config["keys_file"])["k_ps"]
     if len(keys) != watermark_config["n_samples"] or len(set(keys)) != len(keys):
         raise ValueError("The canonical document keys are incomplete or duplicated")
-    all_indices, _ = select_indices(len(keys), N_SAMPLES)
     indices, _ = select_indices(len(keys), n_samples)
-    manifest, corpus = load_corpus(profile, str(N_SAMPLES), all_indices, keys)
+    if not sharded:
+        all_indices, _ = select_indices(len(keys), N_SAMPLES)
+        manifest, corpus = load_corpus(profile, str(N_SAMPLES), all_indices, keys)
+    else:
+        corpus, manifest = {}, None
+        for start, end in shards(n_samples):
+            expected = shard_indices(len(keys), start, end)
+            part, rows = load_corpus(profile, f"shards/{start}-{end}", expected, keys)
+            metadata = {k: v for k, v in part.items()
+                        if k not in ("n_samples", "documents", "source_texts_sha256")}
+            if manifest is None:
+                manifest = dict(metadata, documents=[], n_samples=n_samples)
+            if any(manifest[k] != v for k, v in metadata.items()):
+                raise ValueError(f"KGW shard settings differ at {start}-{end}")
+            manifest["documents"].extend(part["documents"])
+            corpus.update(rows)
+        if sorted(corpus) != indices:
+            raise ValueError("KGW shard coverage mismatch")
     return keys, indices, manifest, [corpus[index] for index in indices]
 
 
@@ -82,14 +100,17 @@ def task_inputs(sample_type, indices, heldout_indices):
     return prompts, [questions[index][0] or "" for index in heldout_indices]
 
 
-def evaluation_cases(result_root, sample_type, n_samples, config):
-    for epoch in saved_epochs(config):
+def evaluation_cases(result_root, sample_type, n_samples, config, phase="all"):
+    for epoch in reversed(saved_epochs(config)):
+        if phase != "all" and (epoch == config["epochs"]) != (phase == "final"):
+            continue
         for prompt_type in PROMPT_TYPES[sample_type]:
             path = result_root + [prompt_type, str(n_samples), str(BATCH_SIZE), str(epoch)]
             yield epoch, prompt_type, path
 
 
-def train_and_generate(profile, sample_type, n_samples, config, adapter, result_root):
+def train_and_generate(profile, sample_type, n_samples, config, adapter, result_root,
+                       sharded=False, phase="all"):
     if version("transformers") != "5.5.0":
         raise RuntimeError("Training and response generation require .venv-experiment")
     import unsloth  # Patch Transformers before importing it.
@@ -97,7 +118,7 @@ def train_and_generate(profile, sample_type, n_samples, config, adapter, result_
     from src.util.finetune import finetune
     from src.util.llm import ask_batched
 
-    keys, indices, corpus_manifest, training = select_training_inputs(profile, n_samples)
+    keys, indices, corpus_manifest, training = select_training_inputs(profile, n_samples, sharded)
     heldout_indices = list(range(HELDOUT_START, HELDOUT_END))
     heldout_manifest, heldout_corpus = load_corpus(profile, "heldout", heldout_indices, keys)
     for field in ("model_revision", "vocab_size", "versions"):
@@ -137,26 +158,30 @@ def train_and_generate(profile, sample_type, n_samples, config, adapter, result_
                      max_length=300 if raw else 512, resume=True)
             write_path_file_atomic(metadata, complete.name, {"epochs": config["epochs"]})
 
-        for epoch, prompt_type, path in evaluation_cases(result_root, sample_type, n_samples, config):
+        selected = eval_indices(n_samples, 1000)
+        for epoch, prompt_type, path in evaluation_cases(result_root, sample_type, n_samples, config, phase):
             epoch_adapter = adapter + [str(epoch)]
             if not REPO_ROOT.joinpath(*epoch_adapter, "lora_adapter", "adapter_config.json").is_file():
                 raise FileNotFoundError(f"Missing adapter for epoch {epoch}: {'/'.join(epoch_adapter)}")
             guard_manifest(path, "eval_manifest.json", {
-                "training": manifest, "generation": generation, "eval_indices": list(range(n_samples)),
+                "training": manifest, "generation": generation, "eval_indices": selected,
                 "prompt_type": prompt_type, "epoch": epoch,
             })
             if not REPO_ROOT.joinpath(*path, "answers.json").is_file():
-                print(f"Generating {n_samples} {prompt_type} answers from epoch {epoch}", flush=True)
-                ask_batched(prompts[prompt_type], generation, path, epoch_adapter, add_special_tokens=raw)
+                print(f"Generating {len(selected)} {prompt_type} answers from epoch {epoch}", flush=True)
+                ask_batched([prompts[prompt_type][i] for i in selected], generation, path,
+                            epoch_adapter, add_special_tokens=raw)
 
 
-def summarize_verification(counts, totals, keys, gamma):
+def summarize_verification(counts, totals, keys, gamma, selected=None):
     import numpy as np
 
     n = len(keys)
     totals = np.asarray(totals)
     valid = totals > 0
-    correct = counts.diagonal()
+    selected = list(range(n)) if selected is None else selected
+    rows = np.arange(len(selected))
+    correct = counts[rows, selected]
     above = (counts > correct[:, None]).sum(axis=1)
     tied = (counts == correct[:, None]).sum(axis=1)
     ranks = np.where(valid, above + 1, n + 1)
@@ -166,11 +191,18 @@ def summarize_verification(counts, totals, keys, gamma):
     top_scores = np.take_along_axis(scores, order, axis=1)
     top_tie = top_scores[:, 0] == top_scores[:, 1]
     percentiles = (50, 90, 99, 99.9)
+    correct_z = scores[rows, selected]
+    margin = top_scores[:, 0] - top_scores[:, 1]
+    credit = np.clip(1 - above, 0, tied) / tied * valid
+    def weighted_margin(weights):
+        return float(np.average(margin, weights=weights)) if weights.sum() else None
+
     verification = {
         "top_k": order.shape[1], "closed_set": True, "n_candidates": n,
         # Preserve SourceTag's rank field while recording the tie-aware metrics separately.
-        "correct_k_ps": keys, "correct_ranks": ranks.tolist(),
-        "correct_scores": scores.diagonal().tolist(), "n_tied_at_correct": tied.tolist(),
+        "correct_k_ps": [keys[i] for i in selected], "correct_ranks": ranks.tolist(),
+        "correct_scores": correct_z.tolist(), "n_tied_at_correct": tied.tolist(),
+        "top1_credit": credit.tolist(), "margin": margin.tolist(),
         "scored_bigrams": totals.tolist(),
         "top_k_p": np.asarray(keys)[order].tolist(), "top_scores": top_scores.tolist(),
         "score_mean": scores.mean(axis=1).tolist(), "score_std": scores.std(axis=1).tolist(),
@@ -179,20 +211,27 @@ def summarize_verification(counts, totals, keys, gamma):
         "score_pct_vals": np.percentile(scores, percentiles, axis=1).T.tolist(),
     }
     summary = {
-        "n_texts": n, "n_candidates": n, "n_unscorable": int((~valid).sum()),
-        "acc_at_1": float((np.clip(1 - above, 0, tied) / tied * valid).mean()),
+        "n_texts": len(selected), "n_candidates": n, "n_unscorable": int((~valid).sum()),
+        "acc_at_1": float(credit.mean()),
         "acc_at_5": float((np.clip(5 - above, 0, tied) / tied * valid).mean()),
         "strict_greater_acc_at_1": float(((ranks == 1) & valid).mean()),
         "strict_greater_acc_at_5": float(((ranks <= 5) & valid).mean()),
         "top_score_tie_rate": float(top_tie[valid].mean()) if valid.any() else None,
-        "mean_correct_z": float(scores.diagonal()[valid].mean()) if valid.any() else None,
-        "mean_margin": float((top_scores[valid, 0] - top_scores[valid, 1]).mean()) if valid.any() else None,
+        "mean_correct_z": float(correct_z[valid].mean()) if valid.any() else None,
+        "n_correct_weight": float(credit.sum()),
+        "n_incorrect_weight": float((valid - credit).sum()),
+        "mean_margin": weighted_margin(valid),
+        "mean_margin_correct": weighted_margin(credit),
+        "mean_margin_incorrect": weighted_margin(valid - credit),
     }
     return verification, summary
 
 
-def verify_responses(profile, sample_type, n_samples, config, adapter, result_root):
-    keys, indices, corpus_manifest, _ = select_training_inputs(profile, n_samples)
+def verify_responses(profile, sample_type, n_samples, config, adapter, result_root,
+                     sharded=False, phase="all"):
+    keys, indices, corpus_manifest, training = select_training_inputs(profile, n_samples, sharded)
+    selected = eval_indices(n_samples, 1000)
+    width = len(selected)
     if version("torch") != corpus_manifest["versions"]["torch"]:
         raise RuntimeError("KGW scoring must use the same Torch version as watermarking (.venv-kgw)")
     import torch
@@ -209,16 +248,27 @@ def verify_responses(profile, sample_type, n_samples, config, adapter, result_ro
     vocab_size = corpus_manifest["vocab_size"]
     gamma = int(vocab_size * GAMMA) / vocab_size
     summaries = []
-    with run_lock(adapter):
+    directory = REPO_ROOT.joinpath(*result_root, str(n_samples), str(BATCH_SIZE))
+    with run_lock([str(directory), f".verify-{phase}"]):
         pending = []
-        for epoch, prompt_type, path in evaluation_cases(result_root, sample_type, n_samples, config):
+        cases = list(evaluation_cases(result_root, sample_type, n_samples, config, phase))
+        # Score the watermarked documents once per model/size, sharing permutations
+        # with recitation. No prompts, adapters or post-training text in this row.
+        if sample_type == "abstracts_only" and phase != "history":
+            cases.append((0, "kgw_oracle", result_root + ["kgw_oracle", str(n_samples), str(BATCH_SIZE), "0"]))
+        for epoch, prompt_type, path in cases:
             root = REPO_ROOT.joinpath(*path)
-            answers = read(root / "answers.json")
-            evaluation = read(root / "eval_manifest.json")
-            if (len(answers) != n_samples or any(not isinstance(text, str) for text in answers)
-                    or evaluation["training"]["source_indices"] != indices
-                    or evaluation["training"]["candidate_keys"] != candidate_keys):
-                raise ValueError(f"Misaligned responses in {root}")
+            if prompt_type == "kgw_oracle":
+                answers = [training[i] for i in selected]
+            else:
+                answers = read(root / "answers.json")
+                evaluation = read(root / "eval_manifest.json")
+                if (len(answers) != width or any(not isinstance(text, str) for text in answers)
+                        or evaluation["eval_indices"] != selected
+                        or evaluation["training"]["model_revision"] != corpus_manifest["model_revision"]
+                        or evaluation["training"]["source_indices"] != indices
+                        or evaluation["training"]["candidate_keys"] != candidate_keys):
+                    raise ValueError(f"Misaligned responses in {root}")
             guard_manifest(path, "verification_manifest.json", {
                 "answers_sha256": digest(answers), "candidate_keys": candidate_keys,
                 "model_revision": corpus_manifest["model_revision"], "effective_gamma": gamma,
@@ -226,36 +276,57 @@ def verify_responses(profile, sample_type, n_samples, config, adapter, result_ro
                 "detector": "KGW LeftHash, unique bigrams, uniform tie-breaking",
             })
             label = {"epoch": epoch, "prompt_type": prompt_type}
-            if (root / "verification_closed.json").is_file() and (root / "summary.json").is_file():
-                summaries.append(label | read(root / "summary.json"))
-            else:
+            if not ((root / "verification_closed.json").is_file()
+                    and (root / "detector_summary.json").is_file()):
                 pending.append((label, path, answers))
 
+        tokenizer = AutoTokenizer.from_pretrained(profile.model, revision=corpus_manifest["model_revision"])
         if pending:
             # Share the expensive key/context permutations across checkpoints and prompt variants.
-            tokenizer = AutoTokenizer.from_pretrained(profile.model, revision=corpus_manifest["model_revision"])
             texts = [text for _, _, answers in pending for text in answers]
             print(f"Scoring {len(texts)} answers against {n_samples} KGW keys", flush=True)
             start = perf_counter()
             tokens = tokenizer(texts, add_special_tokens=False, verbose=False)["input_ids"]
-            counts, totals = count_green_bigrams(tokens, hash_keys, vocab_size, GAMMA, "cuda")
+            cache = directory / ".counts" / digest([digest(texts), hash_keys, vocab_size, gamma,
+                                                     corpus_manifest["versions"], corpus_manifest["model_revision"]])
+            counts, totals = count_green_bigrams(tokens, hash_keys, vocab_size, GAMMA, "cuda", cache=cache)
             print(f"Shared verification finished in {perf_counter() - start:.1f} seconds", flush=True)
             for index, (label, path, _) in enumerate(pending):
-                span = slice(index * n_samples, (index + 1) * n_samples)
-                verification, summary = summarize_verification(counts[span], totals[span], candidate_keys, gamma)
+                span = slice(index * width, (index + 1) * width)
+                verification, summary = summarize_verification(counts[span], totals[span], candidate_keys,
+                                                               gamma, selected)
                 write_path_file_atomic(path, "verification_closed.json", verification)
-                write_path_file_atomic(path, "summary.json", summary)
-                summaries.append(label | summary)
+                write_path_file_atomic(path, "detector_summary.json", summary)
+            shutil.rmtree(cache, ignore_errors=True)
+            del counts, tokens, pending
 
-        directory = REPO_ROOT.joinpath(*result_root, str(n_samples), str(BATCH_SIZE))
-        directory.mkdir(parents=True, exist_ok=True)
-        temporary = directory / ".summary.csv.tmp"
+        diagnostics = None
+        for epoch, prompt_type, path in cases:
+            root = REPO_ROOT.joinpath(*path)
+            if prompt_type == "kgw_oracle":
+                write_path_file_atomic(path, "summary.json", read(root / "detector_summary.json"))
+            elif not (root / "diagnostics.json").is_file() or not (root / "summary.json").is_file():
+                if diagnostics is None:
+                    data = load_jsonl_dataset(n_samples=HELDOUT_END)
+                    diagnostics = GenerationDiagnostics(
+                        tokenizer, [data[indices[i]]["abstract"] for i in selected],
+                        [training[i] for i in selected], [candidate_keys[i] for i in selected])
+                detail, wbr, metrics = diagnostics.evaluate(read(root / "answers.json"))
+                summary = read(root / "detector_summary.json") | metrics
+                write_path_file_atomic(path, "wbr.json", wbr)
+                write_path_file_atomic(path, "diagnostics.json", detail)
+                write_path_file_atomic(path, "summary.json", summary)
+            summaries.append(dict(profile=profile.name, task=sample_type, epoch=epoch,
+                                  prompt_type=prompt_type) | read(root / "summary.json"))
+
+        filename = "history.csv" if phase == "history" else "summary.csv"
+        temporary = directory / f".{filename}.tmp"
         with temporary.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(summaries[0]))
             writer.writeheader()
             writer.writerows(sorted(summaries, key=lambda row: (row["epoch"], row["prompt_type"])))
-        temporary.replace(directory / "summary.csv")
-        print(f"Saved {directory / 'summary.csv'}")
+        temporary.replace(directory / filename)
+        print(f"Saved {directory / filename}")
 
 
 def main(argv=None):
@@ -263,11 +334,17 @@ def main(argv=None):
     parser.add_argument("stage", choices=("train-generate", "verify"))
     parser.add_argument("--profile", choices=("qwen", "llama"), required=True)
     parser.add_argument("--array-index", type=int, default=os.environ.get("SLURM_ARRAY_TASK_ID"))
+    parser.add_argument("--size", type=int, choices=QWEN_SIZES, help="Use independent KGW shards")
+    parser.add_argument("--task", choices=SAMPLE_TYPES)
+    parser.add_argument("--phase", choices=("all", "final", "history"), default="all")
     parser.add_argument("--dry-run", action="store_true", help="Resolve configuration without GPU/data access")
     args = parser.parse_args(argv)
-    if args.array_index is None or not 0 <= args.array_index < len(GRID):
-        parser.error(f"Require --array-index or SLURM_ARRAY_TASK_ID in 0..{len(GRID) - 1}")
-    sample_type, n_samples = GRID[args.array_index]
+    if args.size and args.task:
+        sample_type, n_samples = args.task, args.size
+    elif not args.size and not args.task and args.array_index in range(len(GRID)):
+        sample_type, n_samples = GRID[args.array_index]
+    else:
+        parser.error("Require --size with --task or a legacy array index")
     profile = ExperimentProfile(args.profile)
     config = profile.train_config(sample_type)
     config.update(n_samples=n_samples, batch_size=BATCH_SIZE, save_resume_checkpoints=True,
@@ -277,10 +354,10 @@ def main(argv=None):
     adapter = ["lora_adapters", "kgw", profile.name, sample_type, str(n_samples), str(BATCH_SIZE)]
     result_root = ["results", "kgw", profile.name, f"experiment{SAMPLE_TYPES.index(sample_type) + 1}"]
     print(f"{args.stage}: {profile.name}, {sample_type}, N={n_samples}, "
-          f"epochs={saved_epochs(config)}, results={'/'.join(result_root)}", flush=True)
+          f"phase={args.phase}, results={'/'.join(result_root)}", flush=True)
     if not args.dry_run:
         run = train_and_generate if args.stage == "train-generate" else verify_responses
-        run(profile, sample_type, n_samples, config, adapter, result_root)
+        run(profile, sample_type, n_samples, config, adapter, result_root, bool(args.size), args.phase)
 
 
 if __name__ == "__main__":

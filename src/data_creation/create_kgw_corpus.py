@@ -1,4 +1,4 @@
-"""Generate KGW paraphrases for the canonical 1,000-document SourceTag subset."""
+"""Generate KGW paraphrases for a canonical subset or an independent sampling shard."""
 
 import argparse
 import fcntl
@@ -20,7 +20,25 @@ CHECKPOINT_EVERY = 10
 OUTPUT_ROOT = Path("data/t_ws/kgw")
 
 
-def load_inputs(profile, held_out=False):
+def shards(n):
+    """Non-overlapping ranges in seed-48 draw order, with paper-size boundaries."""
+    start = 0
+    for end in (100, 500, *range(1000, 50001, 1000)):
+        if end > n:
+            break
+        yield start, end
+        start = end
+    if start != n:
+        raise ValueError(f"Unsupported shard boundary {n}")
+
+
+def shard_indices(total, start, end):
+    indices, _ = select_indices(total, end)
+    previous = set(select_indices(total, start)[0]) if start else set()
+    return [i for i in indices if i not in previous]
+
+
+def load_inputs(profile, held_out=False, shard=None):
     config_path = Path(f"data/t_ws/config_{profile}.json")
     config = read(REPO_ROOT / config_path)
     if not config["do_sample_watermark"] or config["num_return_sequences"] != 1:
@@ -30,6 +48,8 @@ def load_inputs(profile, held_out=False):
         raise ValueError("Expected one unique document key per row in the canonical corpus")
     if held_out:
         indices = list(range(HELDOUT_START, HELDOUT_END))
+    elif shard:
+        indices = shard_indices(len(keys), *shard)
     else:
         indices, _ = select_indices(len(keys), N_SAMPLES)
     source = load_jsonl_dataset(n_samples=indices[-1] + 1)
@@ -75,18 +95,42 @@ def load_inputs(profile, held_out=False):
         "documents": documents,
     }
     if held_out:
-        parent = REPO_ROOT / OUTPUT_ROOT / profile / str(N_SAMPLES)
-        training_manifest = read(parent / "manifest.json")
-        if (len(read(parent / "combined_t_ws.json")) != N_SAMPLES
-                or training_manifest["model"] != manifest["model"]
-                or training_manifest["gamma"] != GAMMA or training_manifest["delta"] != DELTA):
-            raise ValueError(f"Expected a complete, matching KGW training corpus at {parent}")
-        manifest.update(subset_seed=None, model_revision=training_manifest["model_revision"],
-                        vocab_size=training_manifest["vocab_size"])
+        manifest["subset_seed"] = None
+    if held_out or shard:
+        # Even a partially generated parent already pins the model. Never wait
+        # for unrelated documents or write to the original job's checkpoint.
+        parent = REPO_ROOT / OUTPUT_ROOT / profile / str(N_SAMPLES) / "manifest.json"
+        if parent.is_file():
+            saved = read(parent)
+            if saved["model"] != manifest["model"]:
+                raise ValueError(f"Different parent model: {parent}")
+            manifest.update(model_revision=saved["model_revision"], vocab_size=saved["vocab_size"])
     return config, texts, manifest
 
 
-def generate_corpus(output, config, texts, manifest):
+def reusable_records(parent, manifest):
+    if not (parent / "generation.json").is_file():
+        return {}
+    saved = read(parent / "manifest.json")
+    for field in manifest.keys() - {"documents", "source_texts_sha256", "n_samples"}:
+        if saved[field] != manifest[field]:
+            raise ValueError(f"Incompatible {field} in {parent}")
+    documents = saved["documents"]
+    originals = load_jsonl_dataset(n_samples=HELDOUT_END)
+    if digest([originals[d["source_index"]]["abstract"] for d in documents]) != saved["source_texts_sha256"]:
+        raise ValueError(f"Source documents changed since {parent}")
+    expected = {d["document_key"]: d for d in manifest["documents"]}
+    cached = {}
+    for i, record in enumerate(read(parent / "generation.json")):
+        key = record["document_key"]
+        if key in expected:
+            if documents[i] != expected[key] or not isinstance(record["text"], str):
+                raise ValueError(f"Misaligned checkpoint at {parent}, record {i}")
+            cached[key] = record
+    return cached
+
+
+def generate_corpus(output, config, texts, manifest, reuse=None):
     import torch
     from tqdm.auto import tqdm
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
@@ -134,7 +178,9 @@ def generate_corpus(output, config, texts, manifest):
     if corpus_path.exists() and len(records) != len(texts):
         raise ValueError(f"Combined corpus exists without a complete checkpoint: {corpus_path}")
 
-    if len(records) < len(texts):
+    cached = reusable_records(reuse, manifest) if reuse and len(records) < len(texts) else {}
+    remaining = documents[len(records):]
+    if any(doc["document_key"] not in cached for doc in remaining):
         if not torch.cuda.is_available():
             raise RuntimeError("KGW corpus generation requires a CUDA GPU")
         revision = manifest["model_revision"]
@@ -142,9 +188,12 @@ def generate_corpus(output, config, texts, manifest):
         model = AutoModelForCausalLM.from_pretrained(
             model_name, revision=revision, dtype=torch.bfloat16
         ).to("cuda").eval()
-        for index in tqdm(range(len(records), len(texts)), desc=f"KGW {model_name}"):
-            start = perf_counter()
-            doc = documents[index]
+    for index in tqdm(range(len(records), len(texts)), desc=f"KGW {model_name}"):
+        start = perf_counter()
+        doc = documents[index]
+        if doc["document_key"] in cached:
+            records.append(cached[doc["document_key"]])
+        else:
             paraphrase, reached_limit = paraphrase_kgw(
                 texts[index], tokenizer, model, config, doc["kgw_hash_key"], GAMMA, DELTA,
                 doc["generation_seed"], filter_before_watermark=True,
@@ -155,8 +204,8 @@ def generate_corpus(output, config, texts, manifest):
                 "reached_token_limit": reached_limit,
                 "generation_seconds": perf_counter() - start,
             })
-            if len(records) % CHECKPOINT_EVERY == 0 or len(records) == len(texts):
-                write_path_file_atomic(output.parts, "generation.json", records)
+        if len(records) % CHECKPOINT_EVERY == 0 or len(records) == len(texts):
+            write_path_file_atomic(output.parts, "generation.json", records)
 
     write_path_file_atomic(output.parts, corpus_path.name, [record["text"] for record in records])
     hit_limit = sum(record["reached_token_limit"] for record in records)
@@ -167,10 +216,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=("qwen", "llama"), required=True)
     parser.add_argument("--held-out", action="store_true", help="Watermark the 200 held-out validation abstracts")
+    parser.add_argument("--shard", nargs=2, type=int, metavar=("START", "END"))
     parser.add_argument("--dry-run", action="store_true", help="Validate and print the run settings")
     args = parser.parse_args()
     output = OUTPUT_ROOT / args.profile / ("heldout" if args.held_out else str(N_SAMPLES))
-    config, texts, manifest = load_inputs(args.profile, held_out=args.held_out)
+    reuse = None
+    if args.shard:
+        start, end = args.shard
+        if args.held_out or (start, end) not in shards(50000):
+            parser.error("Use one canonical shard or --held-out")
+        if end <= N_SAMPLES:
+            reuse = REPO_ROOT / output
+        output = OUTPUT_ROOT / args.profile / "shards" / f"{start}-{end}"
+    config, texts, manifest = load_inputs(args.profile, held_out=args.held_out, shard=args.shard)
     print(f"{manifest['model']}: {len(texts)} abstracts, KGW gamma={GAMMA:g}, delta={DELTA:g} → {output}")
     if args.dry_run:
         print(json.dumps({key: value for key, value in manifest.items() if key != "documents"}, indent=2))
@@ -179,7 +237,7 @@ def main():
     root.mkdir(parents=True, exist_ok=True)
     with (root / ".run.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        generate_corpus(output, config, texts, manifest)
+        generate_corpus(output, config, texts, manifest, reuse)
 
 
 if __name__ == "__main__":
