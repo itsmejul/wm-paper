@@ -1,6 +1,6 @@
 #!/bin/bash -l
 #SBATCH --job-name=watermark-horeka
-#SBATCH --partition=accelerated
+#SBATCH --partition=gpu-h100
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=19
@@ -8,15 +8,14 @@
 #SBATCH --mem=124375mb
 #SBATCH --time=2-00:00:00
 #SBATCH --export=ALL
-#SBATCH --output=/hkfs/work/workspace/scratch/id_qry6439-watermark_paper/watermark-attr/job_outputs/slurm-%x-%j.out
-#SBATCH --error=/hkfs/work/workspace/scratch/id_qry6439-watermark_paper/watermark-attr/job_outputs/slurm-%x-%j.err
+#SBATCH --output=job_outputs/slurm-%x-%j.out
+#SBATCH --error=job_outputs/slurm-%x-%j.err
 
 # job_outputs/ must exist before submission; Git tracks a .gitkeep there.
 
 set -Eeuo pipefail
 
-readonly WORKSPACE_DIR="/hkfs/work/workspace/scratch/id_qry6439-watermark_paper"
-readonly PROJECT_DIR="${WORKSPACE_DIR}/watermark-attr"
+readonly PROJECT_DIR="${SLURM_SUBMIT_DIR}"
 readonly VENV_DIR="${RUN_VENV_DIR:-${PROJECT_DIR}/.venv-watermark}"
 readonly LOG_DIR="${PROJECT_DIR}/logs"
 
@@ -48,13 +47,14 @@ fi
 
 source "${VENV_DIR}/bin/activate"
 
-mkdir -p "${LOG_DIR}" "${WORKSPACE_DIR}/.cache/huggingface" "${WORKSPACE_DIR}/.cache/torch"
+mkdir -p "${LOG_DIR}" "${PROJECT_DIR}/.cache/huggingface" "${PROJECT_DIR}/.cache/torch"
 
 export PYTHONPATH="${PROJECT_DIR}"
 export PYTHONUNBUFFERED=1
 export TOKENIZERS_PARALLELISM=false
-export HF_HOME="${WORKSPACE_DIR}/.cache/huggingface"
-export TORCH_HOME="${WORKSPACE_DIR}/.cache/torch"
+export HF_HOME="${PROJECT_DIR}/.cache/huggingface"
+export TORCH_HOME="${PROJECT_DIR}/.cache/torch"
+export HF_HUB_DISABLE_XET=1
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
 export TORCHINDUCTOR_CACHE_DIR="${PROJECT_DIR}/.cache/torchinductor-${SLURM_JOB_ID}"
 export UNSLOTH_COMPILE_LOCATION="${PROJECT_DIR}/.cache/unsloth-${SLURM_JOB_ID}"

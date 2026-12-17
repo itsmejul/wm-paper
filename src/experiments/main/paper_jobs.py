@@ -93,7 +93,9 @@ def sync(paths, destination):
     sources = [f"{REPO_ROOT}/./{p}" for p in existing]
     if not sources:
         return False
-    for command in (["dtrsync", "--blocking"], ["dtrsync", "--blocking"], ["rsync"]):
+    commands = (["rsync"], ["rsync"]) if os.environ.get("HOREKA_PARTITION") else (
+        ["dtrsync", "--blocking"], ["dtrsync", "--blocking"], ["rsync"])
+    for command in commands:
         try:
             subprocess.run([*command, "-aR", "--exclude=.*", *sources, f"{destination}/"],
                            check=True, timeout=900)
@@ -129,7 +131,7 @@ def collect(destination):
 
 def worker(job, state, destination):
     # Older Slurm releases may omit SLURM_JOB_END_TIME from the batch environment.
-    hours = 144 if job.size > 1000 else 40
+    hours = 48 if os.environ.get("HOREKA_PARTITION") else (144 if job.size > 1000 else 40)
     end = int(os.environ.get("SLURM_JOB_END_TIME", 0)) or time.time() + 3600 * hours
     if job.array:
         job = job.instance(int(os.environ["SLURM_ARRAY_TASK_ID"]))
@@ -178,11 +180,18 @@ def worker(job, state, destination):
 
 
 def submit(max_size, state, destination, dry_run):
+    partition = os.environ.get("HOREKA_PARTITION")
+    launcher = "scripts/launch_horeka.sh" if partition else "scripts/launch_capella.sh"
     active = {}
+    remaining = 100
     if not dry_run:
-        for row in subprocess.check_output(["squeue", "--me", "-h", "-o", "%F|%j"], text=True).splitlines():
+        query = ["squeue", "--me", "-h", "-o", "%F|%j"]
+        if partition:
+            query.append("--array")  # Each element counts towards KIT's MaxSubmitJobs.
+        for row in subprocess.check_output(query, text=True).splitlines():
             job_id, name = row.strip().split("|", 1)
             active[name] = job_id
+            remaining -= 1
     ids = {}
     setup = os.environ.get("PAPER_SETUP_JOB")
     # If the account hits a pending-job quota, all mandatory final results
@@ -206,22 +215,29 @@ def submit(max_size, state, destination, dry_run):
             missing.append(i)
         if not missing:
             continue
+        if partition and not dry_run:
+            remaining -= len(missing)
+            if remaining < 0:
+                raise SystemExit("HoreKa submission limit reached. Earlier jobs remain queued; "
+                                 "rerun the same command after jobs finish to submit remaining work.")
         deps = [ids[parent] for parent in job.needs if parent in ids]
-        if job.experiment and setup:
+        if (job.experiment or partition) and setup:
             deps.append(setup)
         priority = QWEN_SIZES.index(job.size) + 1 if job.size else 0
         options = ["sbatch", "--parsable", "--requeue", "--kill-on-invalid-dep=yes",
-                   "--licenses=cat,horse", f"--job-name={name}",
+                   f"--partition={partition}" if partition else "--licenses=cat,horse", f"--job-name={name}",
                    f"--nice={priority * 100 + 250 * job.history}"]
         if job.size > 1000:
             # Submit now, but leave the first allocation window for the paper grid.
             delay = {5000: 12, 10000: 24, 50000: 48}[job.size]
-            options += [f"--begin=now+{delay}hours", "--time=6-00:00:00"]
+            options.append(f"--begin=now+{delay}hours")
+            if not partition:
+                options.append("--time=6-00:00:00")
         if job.array:
             options.append("--array=" + ",".join(map(str, missing)) + "%2")
         if deps:
             options.append("--dependency=afterok:" + ":".join(deps))
-        command = [*options, "scripts/launch_capella.sh", MODULE, "--worker", job.name,
+        command = [*options, launcher, MODULE, "--worker", job.name,
                    "--state", str(state), "--destination", str(destination)]
         if dry_run:
             ids[job.name] = str(len(ids) + 1)

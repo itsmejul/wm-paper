@@ -16,6 +16,27 @@ from src.util.scalability_inputs import select_indices
 
 
 class PaperTests(unittest.TestCase):
+    def test_horeka_setup_and_limits(self):
+        calls = []
+
+        def execute(cmd, **kwargs):
+            if cmd[0] == "squeue":
+                return "501|install\n502|check\n"
+            calls.append(cmd)
+            return str(502 + len(calls))
+
+        with tempfile.TemporaryDirectory() as tmp, patch("subprocess.check_output", execute), \
+             patch.dict(os.environ, PAPER_SETUP_JOB="502", HOREKA_PARTITION="gpu-h100",
+                        KGW_VENV_DIR="/kgw", EXPERIMENT_VENV_DIR="/train"), patch("builtins.print"):
+            submit(1000, Path(tmp), Path(tmp), False)
+        self.assertEqual(len(calls), 84)
+        for cmd in calls:
+            self.assertIn("scripts/launch_horeka.sh", cmd)
+            self.assertIn("--partition=gpu-h100", cmd)
+            self.assertFalse(any(arg.startswith(("--licenses", "--time")) for arg in cmd))
+            dep = next(arg for arg in cmd if arg.startswith("--dependency"))
+            self.assertIn("502", dep.split(":"))
+
     def test_sampling_and_dependencies(self):
         jobs = {j.name: j for j in graph(50000)}
         self.assertEqual(len([j for j in jobs if j.startswith("open-")]), 4)
