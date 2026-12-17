@@ -9,6 +9,7 @@ import numpy as np
 
 from src.data_creation.create_kgw_corpus import shard_indices, shards
 from src.experiments.main.kgw_pipeline import summarize_verification
+from src.experiments.main import paper_jobs
 from src.experiments.main.paper_jobs import collect, graph, submit
 from src.util.kgw_diagnostics import generation_metrics
 from src.util.open_metrics import evaluate_open_set
@@ -29,7 +30,7 @@ class PaperTests(unittest.TestCase):
              patch.dict(os.environ, PAPER_SETUP_JOB="502", HOREKA_PARTITION="gpu-h100",
                         KGW_VENV_DIR="/kgw", EXPERIMENT_VENV_DIR="/train"), patch("builtins.print"):
             submit(1000, Path(tmp), Path(tmp), False)
-        self.assertEqual(len(calls), 84)
+        self.assertEqual(len(calls), 30)
         for cmd in calls:
             self.assertIn("scripts/launch_horeka.sh", cmd)
             self.assertIn("--partition=gpu-h100", cmd)
@@ -49,7 +50,50 @@ class PaperTests(unittest.TestCase):
             self.assertTrue(all(name.startswith("llama-") for name in parents))
             actual = sorted(i for start, end in ranges for i in shard_indices(64000, start, end))
             self.assertEqual(actual, select_indices(64000, size)[0])
-            self.assertEqual(jobs[f"llama-{size}-t3-final-score"].needs, (f"llama-{size}-t3-final",))
+            stages = jobs[f"llama-{size}-t3-final"].stages()
+            phases = ["final", "history"] if size <= 1000 else ["final"]
+            self.assertEqual([(s.args[0], s.args[-1]) for s in stages],
+                             [(action, phase) for phase in phases for action in ("train-generate", "verify")])
+
+    def test_one_allocation_resumes_after_epoch_100_transfer(self):
+        job = next(j for j in graph(1000) if j.name == "qwen-100-t2-final")
+        calls = []
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(
+            os.environ, SLURM_JOB_NAME="run", SLURM_JOB_ID="10", KGW_VENV_DIR="/kgw",
+            EXPERIMENT_VENV_DIR="/train", SLURM_JOB_END_TIME="10000"
+        ), patch.object(paper_jobs, "REPO_ROOT", Path(tmp)), patch("time.time", return_value=1000), \
+             patch("subprocess.Popen") as process, patch("builtins.print"):
+            root = Path(tmp)
+            state, destination = root / "state", root / "backup"
+            for stage in job.stages():
+                for output in stage.outputs:
+                    (root / output).parent.mkdir(parents=True, exist_ok=True)
+                    (root / output).touch()
+
+            def run(command, env, **kwargs):
+                calls.append((command[0], command[-1]))
+                self.assertEqual(command[0], env["VIRTUAL_ENV"] + "/bin/python")
+                if command[-1] == "history":
+                    self.assertTrue((destination / "state/qwen-100-t2-final-score.json").exists())
+                return child
+
+            child = process.return_value
+            process.side_effect = run
+            child.wait.side_effect = [0, 0, 1, 1, 0, 0]
+            def transfer(paths, dest):
+                for path in paths:
+                    (dest / path).parent.mkdir(parents=True, exist_ok=True)
+                    (dest / path).touch()
+                return True
+
+            with patch.object(paper_jobs, "sync", transfer):
+                with self.assertRaises(SystemExit):
+                    paper_jobs.worker(job, state, destination)
+                paper_jobs.worker(job, state, destination)
+                paper_jobs.worker(job, state, destination)
+            self.assertEqual(calls, [("/train/bin/python", "final"), ("/kgw/bin/python", "final"),
+                                     *[("/train/bin/python", "history")] * 3, ("/kgw/bin/python", "history")])
+            self.assertTrue(all(c.kwargs["timeout"] == 8400 for c in child.wait.call_args_list))
 
     def test_submission_respects_running_array_and_setup(self):
         calls = {}

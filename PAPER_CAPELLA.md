@@ -43,9 +43,11 @@ older KGW pipeline submitter concurrently or change code under queued jobs.
   generation of its required shards and validation data, never on another
   training or a larger corpus. Size N uses all N keys and min(N,1000) queries
   (evaluation seed 1234). Verification runs in `.venv-kgw`.
-- Mandatory epoch-100 results are queued first. At 100/500/1000, separate
-  jobs generate and score epochs 5–95 every five epochs, independent of
-  epoch-100 verification. Larger runs evaluate only epoch 100. Training loss
+- One GPU allocation per KGW model/task/size runs training and epoch-100
+  generation, then verification and backup. At 100/500/1000 the same job
+  continues with epochs 5–95 every five epochs. Each stage has its own
+  completion and sync markers, so retries skip completed stages. The required
+  grid uses 30 jobs plus one setup job if needed. Larger runs evaluate only epoch 100. Training loss
   and held-out loss are saved in the training metadata. Watermark checkpoints
   are saved every ten documents; scoring checkpoints every 50 keys.
 - Workers retry a failed command once and request Slurm requeue near timeout

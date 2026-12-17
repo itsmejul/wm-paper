@@ -1,7 +1,7 @@
 """Independent Slurm graph and restartable workers for the SourceTag paper revision."""
 import argparse
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import fcntl
 import os
 from pathlib import Path
@@ -30,7 +30,10 @@ class Job:
     experiment: bool = False
     size: int = 0
     array: tuple = ()
-    history: bool = False
+    followups: tuple = ()
+
+    def stages(self):
+        return (self, *self.followups)
 
     def instance(self, index):
         if not self.array:
@@ -71,20 +74,21 @@ def graph(max_size):
                 args = ("--profile", model, "--size", str(n), "--task", task)
                 result = f"results/kgw/{model}/experiment{number}"
                 run = f"kgw/{model}/{task}/{n}/32"
+                stages = []
                 for phase in (("final", "history") if n <= 1000 else ("final",)):
                     history = phase == "history"
                     train = f"{prefix}-{phase}"
-                    parents = (f"{prefix}-final",) if history else tuple(dependencies[model])
                     epochs = range(5, 100, 5) if history else [100]
                     paths = tuple(f"{result}/{p}/{n}/32/{e}" for p in PROMPT_TYPES[task] for e in epochs)
                     extra = () if history else (f"training_metadata/{run}", f"lora_adapters/{run}/100/lora_adapter")
-                    yield Job(train, module, ("train-generate", *args, "--phase", phase),
-                              paths + extra, parents, True, n, history=history)
+                    stages.append(Job(train, module, ("train-generate", *args, "--phase", phase),
+                                      paths + extra, experiment=True, size=n))
                     summary = "history.csv" if history else "summary.csv"
                     if number == 1 and not history:
                         paths += (f"{result}/kgw_oracle/{n}/32/0",)
-                    yield Job(f"{train}-score", module, ("verify", *args, "--phase", phase),
-                              paths + (f"{result}/{n}/32/{summary}",), (train,), False, n, history=history)
+                    stages.append(Job(f"{train}-score", module, ("verify", *args, "--phase", phase),
+                                      paths + (f"{result}/{n}/32/{summary}",), size=n))
+                yield replace(stages[0], needs=tuple(dependencies[model]), followups=tuple(stages[1:]))
 
 
 def sync(paths, destination):
@@ -129,21 +133,44 @@ def collect(destination):
                 tmp.replace(destination / f"{name}.csv")
 
 
+def finished(stage, state, destination):
+    marker = state / f"{stage.name}.json"
+    if not marker.is_file():
+        return False
+    if not all((REPO_ROOT / p).exists() for p in read(marker)["outputs"]):
+        raise RuntimeError(f"Missing outputs recorded by {marker}")
+    synced = marker.with_suffix(".synced")
+    return (synced.is_file() and synced.read_text() == str(destination)
+            and (destination / marker.relative_to(REPO_ROOT)).is_file())
+
+
 def worker(job, state, destination):
     # Older Slurm releases may omit SLURM_JOB_END_TIME from the batch environment.
     hours = 48 if os.environ.get("HOREKA_PARTITION") else (144 if job.size > 1000 else 40)
     end = int(os.environ.get("SLURM_JOB_END_TIME", 0)) or time.time() + 3600 * hours
     if job.array:
         job = job.instance(int(os.environ["SLURM_ARRAY_TASK_ID"]))
+    # All stages share one allocation deadline. Separate processes release GPU
+    # memory and isolate Unsloth from the watermarking Torch/CUDA version.
+    for stage in job.stages():
+        if not finished(stage, state, destination):
+            run_stage(stage, state, destination, end)
+
+
+def run_stage(job, state, destination, end):
     marker = state / f"{job.name}.json"
     log = f"job_outputs/slurm-{os.environ['SLURM_JOB_NAME']}-{os.environ['SLURM_JOB_ID']}"
     paths = (*job.outputs, f"{log}.out", f"{log}.err")
     if not marker.is_file():
-        command = [sys.executable, "-m", job.module, *job.args]
+        env = os.environ.copy()
+        venv = env["EXPERIMENT_VENV_DIR" if job.experiment else "KGW_VENV_DIR"]
+        env.update(VIRTUAL_ENV=venv, RUN_VENV_DIR=venv, PATH=f"{venv}/bin:{env['PATH']}")
+        command = [f"{venv}/bin/python", "-m", job.module, *job.args]
+        print(f"Starting {job.name} with {venv}", flush=True)
         for attempt in range(2):
             # Preserve the same Slurm ID and dependency edges across time limits.
             timeout = max(1, end - time.time() - 600)
-            process = subprocess.Popen(command, start_new_session=True)
+            process = subprocess.Popen(command, start_new_session=True, env=env)
             try:
                 status = process.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
@@ -194,9 +221,8 @@ def submit(max_size, state, destination, dry_run):
             remaining -= 1
     ids = {}
     setup = os.environ.get("PAPER_SETUP_JOB")
-    # If the account hits a pending-job quota, all mandatory final results
-    # should already be submitted before learning curves or extra sizes.
-    for job in sorted(graph(max_size), key=lambda j: (j.size > 1000, j.history, j.size)):
+    # Submit smaller configurations before optional larger sizes.
+    for job in graph(max_size):
         name = f"st-{state.name}-{job.name}"
         if name in active:
             ids[job.name] = active[name]
@@ -204,14 +230,8 @@ def submit(max_size, state, destination, dry_run):
             continue
         missing = []
         for i in range(len(job.array) or 1):
-            marker = state / f"{job.instance(i).name}.json"
-            if not dry_run and marker.is_file():
-                if not all((REPO_ROOT / p).exists() for p in read(marker)["outputs"]):
-                    raise RuntimeError(f"Missing outputs recorded by {marker}")
-                synced = marker.with_suffix(".synced")
-                if (synced.is_file() and synced.read_text() == str(destination)
-                        and (destination / marker.relative_to(REPO_ROOT)).is_file()):
-                    continue
+            if not dry_run and all(finished(s, state, destination) for s in job.instance(i).stages()):
+                continue
             missing.append(i)
         if not missing:
             continue
@@ -226,7 +246,7 @@ def submit(max_size, state, destination, dry_run):
         priority = QWEN_SIZES.index(job.size) + 1 if job.size else 0
         options = ["sbatch", "--parsable", "--requeue", "--kill-on-invalid-dep=yes",
                    f"--partition={partition}" if partition else "--licenses=cat,horse", f"--job-name={name}",
-                   f"--nice={priority * 100 + 250 * job.history}"]
+                   f"--nice={priority * 100}"]
         if job.size > 1000:
             # Submit now, but leave the first allocation window for the paper grid.
             delay = {5000: 12, 10000: 24, 50000: 48}[job.size]

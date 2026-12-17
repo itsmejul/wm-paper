@@ -91,9 +91,13 @@ downloads are cached. The helper uses the shared graph documented in
 `PAPER_CAPELLA.md`, with the KIT 48-hour GPU limit and direct rsync to
 `$HOME/sourcetag-results/<git-revision>` instead of Dresden transfers.
 
-The required grid needs 86 slots on first submission. KIT limits each
-association to 100 pending/running jobs. Once the previous wave finishes,
-rerun with `5000`, then `10000`, then `50000` for optional extensions.
+The required grid needs 32 slots on first submission: two setup/check jobs,
+eight watermarking jobs, four Waterfall jobs and 18 KGW jobs. Each KGW job
+trains, generates, verifies and syncs epoch 100 before processing earlier
+checkpoints in the same GPU allocation. KIT limits each association to 100
+pending/running jobs. Initial submissions through `5000` or `10000` need
+46 or 62 slots respectively. For `50000`, finish the `10000` wave first,
+then rerun with `50000` for 86 additional tasks.
 These sizes retain 12/24/48-hour start delays from their submission times.
 Keep the same checkout and revision during the run. Rerunning the same
 command resumes incomplete stages.
