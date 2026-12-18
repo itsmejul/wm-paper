@@ -197,6 +197,7 @@ def generate_corpus(output, config, texts, manifest, reuse=None):
             paraphrase, reached_limit = paraphrase_kgw(
                 texts[index], tokenizer, model, config, doc["kgw_hash_key"], GAMMA, DELTA,
                 doc["generation_seed"], filter_before_watermark=True,
+                post_sampling=manifest.get("post_sampling"),
             )
             records.append({
                 "document_key": doc["document_key"],

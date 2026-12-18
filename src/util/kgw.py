@@ -48,7 +48,7 @@ class KGWLogitsProcessor(LogitsProcessor):
 @torch.inference_mode()
 def paraphrase_kgw(
     text, tokenizer, model, config, hash_key, gamma, delta, seed, *,
-    filter_before_watermark=False,
+    filter_before_watermark=False, post_sampling=None,
 ):
     """Generate one paraphrase with the SourceTag prompt and length policy."""
     from src.util.watermark import PRE_PARAPHRASED, PROMPT, paraphrase_max_new_tokens
@@ -67,7 +67,7 @@ def paraphrase_kgw(
     top_p = config["top_p_watermark"]
     processors = []
     if filter_before_watermark:
-        # Waterfall scales logits, then filters top-k/top-p, then adds its bias.
+        # Explicit pre-bias filters for the paper corpus.
         if temperature != 1.0:
             processors.append(TemperatureLogitsWarper(float(temperature)))
         if top_k:
@@ -76,6 +76,10 @@ def paraphrase_kgw(
             processors.append(TopPLogitsWarper(top_p))
         # Disable the native sampling filters so they are not applied a second time.
         temperature, top_k, top_p = 1.0, 0, 1.0
+    if post_sampling is not None:
+        temperature = post_sampling["temperature"]
+        top_k = post_sampling["top_k"]
+        top_p = post_sampling["top_p"]
     processors.append(KGWLogitsProcessor(
         model.config.get_text_config().vocab_size, model.device, hash_key, gamma, delta
     ))
