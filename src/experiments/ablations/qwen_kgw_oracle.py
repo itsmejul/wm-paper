@@ -61,7 +61,8 @@ def load_inputs(n_samples):
     return config, texts, keys, settings
 
 
-def complete_generation(path, records, texts, keys, hash_keys, tokenizer, model, config, gamma, delta):
+def complete_generation(path, records, texts, keys, hash_keys, tokenizer, model, config, gamma, delta,
+                        post_sampling=None):
     from tqdm.auto import tqdm
 
     from src.util.kgw import paraphrase_kgw
@@ -71,6 +72,7 @@ def complete_generation(path, records, texts, keys, hash_keys, tokenizer, model,
         paraphrase, reached_limit = paraphrase_kgw(
             texts[index], tokenizer, model, config, hash_keys[index], gamma, delta,
             config["generation_seed"] + index,
+            filter_before_watermark=post_sampling is not None, post_sampling=post_sampling,
         )
         records.append({
             "document_key": keys[index],
@@ -169,7 +171,7 @@ def score_condition(path, records, texts, keys, hash_keys, tokenizer, vocab_size
     return summary
 
 
-def run(output, config, texts, keys, settings):
+def run(output, config, texts, keys, settings, *, trials=None):
     import torch
     from sentence_transformers import SentenceTransformer
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
@@ -193,25 +195,29 @@ def run(output, config, texts, keys, settings):
     if saved is None:
         if any(root.glob("gamma_*")):
             raise ValueError(f"Missing manifest for existing conditions in {root}")
-        model_config = AutoConfig.from_pretrained(model_name)
+        model_config = AutoConfig.from_pretrained(model_name, revision=settings.get("model_revision"))
         settings["model_revision"] = model_config._commit_hash
         settings["vocab_size"] = model_config.get_text_config().vocab_size
         write_path_file_atomic(output.parts, "manifest.json", settings)
     else:
-        settings.update(model_revision=saved["model_revision"], vocab_size=saved["vocab_size"])
+        settings.setdefault("model_revision", saved["model_revision"])
+        settings.setdefault("vocab_size", saved["vocab_size"])
         if saved != settings:
             raise ValueError(f"Refusing to resume with different settings: {manifest_path}")
 
     tokenizer = model = sts_model = None
     summaries = []
-    for gamma, delta in CONDITIONS:
+    if trials is None:
+        trials = [dict(gamma=g, delta=d) for g, d in CONDITIONS]
+    for trial in trials:
+        gamma, delta = trial["gamma"], trial["delta"]
         path = output / f"gamma_{gamma:g}_delta_{delta}"
         summary_path = REPO_ROOT / path / "summary.json"
         if summary_path.is_file():
             summaries.append(read_json(summary_path))
             continue
         if not torch.cuda.is_available():
-            raise RuntimeError("The Qwen KGW oracle requires a CUDA GPU")
+            raise RuntimeError("The KGW oracle requires a CUDA GPU")
         if tokenizer is None:
             tokenizer = AutoTokenizer.from_pretrained(model_name, revision=settings["model_revision"])
         checkpoint = REPO_ROOT / path / "generation.json"
@@ -223,7 +229,10 @@ def run(output, config, texts, keys, settings):
                 model = AutoModelForCausalLM.from_pretrained(
                     model_name, revision=settings["model_revision"], dtype=torch.bfloat16
                 ).to("cuda").eval()
-            complete_generation(path, records, texts, keys, hash_keys, tokenizer, model, config, gamma, delta)
+            pre = trial.get("pre", {})
+            params = config | {f"{k}_watermark": v for k, v in pre.items()}
+            complete_generation(path, records, texts, keys, hash_keys, tokenizer, model, params,
+                                gamma, delta, trial.get("post"))
         if sts_model is None:
             sts_model = SentenceTransformer(STS_MODEL, device="cuda")
         summaries.append(score_condition(

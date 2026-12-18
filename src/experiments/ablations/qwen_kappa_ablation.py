@@ -190,6 +190,7 @@ def run_condition(
     top_p: float | None = None,
     top_k: int | None = None,
     token_length_limit: bool = False,
+    *, development=None,
 ) -> dict | None:
     has_sampling_override = any(
         value is not None for value in (temperature, top_p, top_k)
@@ -204,7 +205,11 @@ def run_condition(
     config = _condition_config(
         kappa, temperature, top_p, top_k, token_length_limit
     )
-    texts, ids, k_ps = _condition_data()
+    if development is None:
+        texts, ids, k_ps = _condition_data()
+        start = 0
+    else:
+        output_path, texts, ids, k_ps, start = development
     manifest = {
         "experiment": (
             "qwen_sampling_source_lengthfix"
@@ -227,7 +232,7 @@ def run_condition(
         "top_k": config.get("top_k_watermark"),
         "n_samples": N_SAMPLES,
         "candidate_count": N_SAMPLES,
-        "source_indices": [0, N_SAMPLES - 1],
+        "source_indices": [start, start + N_SAMPLES - 1],
         "base_config": str(BASE_CONFIG_PATH),
         "keys_file": str(KEYS_PATH),
         "generation_seed": GENERATION_SEED,
