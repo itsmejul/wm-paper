@@ -10,13 +10,13 @@ import subprocess
 import sys
 import time
 
-from src.data_creation.create_kgw_corpus import shards
+from src.data_creation.create_kgw_corpus import REFIT, shards
 from src.util.experiment_profile import PROMPT_TYPES, QWEN_SIZES, SAMPLE_TYPES
 from src.util.filereader import REPO_ROOT, write_path_file_atomic
 from src.util.scalability_inputs import read
 
 
-MODELS = ("llama", "qwen")
+MODELS = ("llama",) if REFIT else ("llama", "qwen")
 MODULE = "src.experiments.main.paper_jobs"
 
 
@@ -47,7 +47,7 @@ def graph(max_size):
     dependencies = {}
     corpus = "src.data_creation.create_kgw_corpus"
     for model in MODELS:
-        for task in SAMPLE_TYPES[1:]:
+        for task in (() if REFIT else SAMPLE_TYPES[1:]):
             yield Job(f"open-{model}-{task}", "src.experiments.main.paper_open", (model, task),
                       (f"results/paper_open/{model}/{task}",
                        f"lora_adapters/paper_open/{model}/{task}/1000/32/100/lora_adapter"),

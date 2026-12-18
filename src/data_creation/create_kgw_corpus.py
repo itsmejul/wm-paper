@@ -14,8 +14,10 @@ from src.util.scalability_inputs import digest, read, select_indices
 
 
 N_SAMPLES = 1000
-GAMMA = 0.5
-DELTA = 6.0
+SELECTION = REPO_ROOT / "llama_refit.json"
+REFIT = read(SELECTION) if SELECTION.exists() else None
+GAMMA = REFIT["gamma"] if REFIT else 0.5
+DELTA = REFIT["delta"] if REFIT else 6.0
 CHECKPOINT_EVERY = 10
 OUTPUT_ROOT = Path("data/t_ws/kgw")
 
@@ -96,6 +98,14 @@ def load_inputs(profile, held_out=False, shard=None):
     }
     if held_out:
         manifest["subset_seed"] = None
+    if REFIT:
+        if profile != "llama" or REFIT["model"] != manifest["model"] or seed != REFIT["seed"]:
+            raise ValueError("Incompatible Llama calibration")
+        manifest.update(model_revision=REFIT["model_revision"], vocab_size=REFIT["vocab_size"],
+                        sampling_order="pre_sampling, KGW bias, post_sampling",
+                        pre_sampling=REFIT["pre"], post_sampling=REFIT["post"], calibration=REFIT)
+        config = config | {f"{k}_watermark": v for k, v in REFIT["pre"].items()}
+        return config, texts, manifest
     if held_out or shard:
         # Even a partially generated parent already pins the model. Never wait
         # for unrelated documents or write to the original job's checkpoint.
@@ -226,7 +236,7 @@ def main():
         start, end = args.shard
         if args.held_out or (start, end) not in shards(50000):
             parser.error("Use one canonical shard or --held-out")
-        if end <= N_SAMPLES:
+        if end <= N_SAMPLES and not REFIT:
             reuse = REPO_ROOT / output
         output = OUTPUT_ROOT / args.profile / "shards" / f"{start}-{end}"
     config, texts, manifest = load_inputs(args.profile, held_out=args.held_out, shard=args.shard)

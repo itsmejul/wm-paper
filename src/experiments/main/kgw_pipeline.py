@@ -9,7 +9,7 @@ from importlib.metadata import version
 from itertools import product
 from time import perf_counter
 
-from src.data_creation.create_kgw_corpus import DELTA, GAMMA, N_SAMPLES, OUTPUT_ROOT, shards, shard_indices
+from src.data_creation.create_kgw_corpus import DELTA, GAMMA, N_SAMPLES, OUTPUT_ROOT, REFIT, shards, shard_indices
 from src.experiments.main.qwen_pipeline import (
     eval_indices, format_chat, guard_manifest, instruction, run_lock, saved_epochs,
 )
@@ -37,6 +37,7 @@ def load_corpus(profile, split, expected_indices, keys):
     if (manifest["model"] != profile.model
             or manifest["method"] != "KGW LeftHash (one previous token)"
             or (manifest["gamma"], manifest["delta"]) != (GAMMA, DELTA)
+            or manifest.get("calibration") != REFIT
             or manifest["rng_backend"] != "cuda"
             or manifest["n_samples"] != len(expected_indices)
             or [doc["source_index"] for doc in documents] != expected_indices
